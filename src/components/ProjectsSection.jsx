@@ -13,7 +13,7 @@ const projectsData = [
     stack: ["React", "Tailwind CSS", "Vite", "Api Rest", "Base de datos", "AWS"],
     demoUrl: "http://veterinaria-san-marcos-frontend.s3-website-us-east-1.amazonaws.com/#/",
     repoUrl: "https://github.com/jocfapaz/Veterinaria_San_Marcos_Frontend",
-    repoUrl: "https://github.com/Ncatalanv/Veterinaria_San_Marcos_backend",
+    backendRepoUrl: "https://github.com/Ncatalanv/Veterinaria_San_Marcos_backend",
     accent: "from-sky-200 via-blue-100 to-slate-200",
     badge: "01",
   },
@@ -126,6 +126,17 @@ export default function ProjectsSection() {
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>
+                  {project.backendRepoUrl && (
+                    <a
+                      href={project.backendRepoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Código backend de ${project.title}`}
+                      className="w-9 h-9 rounded-full bg-[#EAEAEA] hover:bg-neutral-300 text-neutral-800 flex items-center justify-center transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4" />
+                    </a>
+                  )}
                   <a
                     href={project.demoUrl}
                     target="_blank"
