@@ -10,7 +10,7 @@ const stackGroups = [
   },
   {
     category: "Backend & Datos",
-    items: ["Node.js", "Express", "PostgreSQL", "MySQL", "APIs REST"],
+    items: ["Node.js", "PostgreSQL", "MySQL", "APIs REST"],
   },
   {
     category: "Herramientas & Diseño",
@@ -20,7 +20,7 @@ const stackGroups = [
 
 export default function StackAndContact() {
   const [copied, setCopied] = useState(false);
-  const email = "tu-correo@ejemplo.com";
+  const email = "josefarocaliberon@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(email);
@@ -80,7 +80,7 @@ export default function StackAndContact() {
             Construyamos algo juntos.
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 max-w-md mx-auto mt-3">
-            Disponible para proyectos freelance, prácticas profesionales o colaboraciones web.
+            Disponible para proyectos, prácticas profesionales o colaboraciones web.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
@@ -121,7 +121,7 @@ export default function StackAndContact() {
             </a>
             <span>•</span>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/josefa-paz-roca-liberon-396a2733a/"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 hover:text-neutral-900 transition-colors"

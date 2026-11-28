@@ -4,54 +4,39 @@ import { GraduationCap, Award, Trophy, ExternalLink } from "lucide-react";
 const studiesData = [
   {
     period: "2023 — Presente",
-    degree: "Ingeniería / Técnico en Desarrollo de Software",
-    institution: "Tu Institución o Universidad",
+    degree: "Ingeniería Desarrollo de Software",
+    institution: "Duoc UC",
     detail: "Enfoque en desarrollo web full stack, bases de datos y arquitectura de software.",
   },
   {
-    period: "2021 — 2022",
-    degree: "Formación Complementaria / Especialidad",
-    institution: "Instituto / Liceo Técnico",
-    detail: "Fundamentos de programación, lógica computacional y diseño de interfaces.",
+    period: "2013 - 2024",
+    degree: "Enseñanza Media Científico-Humanista",
+    institution: "Colegio Domingo Matte Mesías",
   },
 ];
 
 const certificationsData = [
   {
-    title: "Desarrollo Frontend con React",
-    issuer: "Plataforma / Academia (ej. Meta / Platzi / freeCodeCamp)",
-    year: "2025",
-    credentialUrl: "#",
-  },
-  {
-    title: "JavaScript Moderno & Algoritmos",
-    issuer: "Plataforma / Academia",
-    year: "2024",
-    credentialUrl: "#",
-  },
-  {
-    title: "Diseño UI/UX & Sistemas de Diseño",
-    issuer: "Plataforma / Academia",
-    year: "2024",
-    credentialUrl: "#",
+    title: "Certificación Profesional Scrum Product Owner",
+    year: "2026",
   },
 ];
 
 const achievementsData = [
   {
-    metric: "1er Lugar",
-    title: "Hackathon / Proyecto Destacado",
-    description: "Desarrollo de solución web funcional en equipo en menos de 48 horas.",
+    metric: "Proyecto Institucional",
+    title: "Veterinaria San Marcos",
+    description: "Desarrollo de una solución pensada para un negocio real, estructurando información y servicios de forma clara para sus clientes",
   },
   {
-    metric: "+10",
-    title: "Proyectos Desplegados",
-    description: "Aplicaciones web construidas con React, Vite y consumo de APIs REST.",
+    metric: "Proyecto Personal",
+    title: "Mi lista de deseos",
+    description: "Proyecto personal llevado de una idea propia a una aplicación funcional, priorizando la experiencia de uso",
   },
   {
-    metric: "Top 5%",
-    title: "Rendimiento Académico",
-    description: "Reconocimiento por excelencia en asignaturas de programación y desarrollo.",
+    metric: "React + Vite",
+    title: "Interfaces Modernas",
+    description: "Construcción de sitios responsivos con animaciones fluidas, componentes reutilizables y control de versiones en GitHub",
   },
 ];
 

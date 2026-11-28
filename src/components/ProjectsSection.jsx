@@ -6,51 +6,28 @@ import { GithubIcon } from "./BrandIcons";
 const projectsData = [
   {
     id: 1,
-    title: "E-Commerce UI",
-    category: "Frontend",
+    title: "Veterinaria San Marcos",
+    category: "Frontend & BackEnd",
     description:
-      "Tienda online interactiva con carrito persistente, filtros instantáneos y pasarela de pago simulada.",
-    stack: ["React", "Tailwind CSS", "Vite"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/JosefaRoca/",
+      "El sitio web de la clínica veterinaria San Marcos ya está disponible en línea, con secciones informativas y de servicios desarrolladas con HTML, CSS y JavaScript.",
+    stack: ["React", "Tailwind CSS", "Vite", "Api Rest", "Base de datos", "AWS"],
+    demoUrl: "http://veterinaria-san-marcos-frontend.s3-website-us-east-1.amazonaws.com/#/",
+    repoUrl: "https://github.com/jocfapaz/Veterinaria_San_Marcos_Frontend",
+    repoUrl: "https://github.com/Ncatalanv/Veterinaria_San_Marcos_backend",
     accent: "from-sky-200 via-blue-100 to-slate-200",
     badge: "01",
   },
   {
     id: 2,
-    title: "Dashboard de Datos",
-    category: "Full Stack",
+    title: "Wishlist",
+    category: "FrontEnd",
     description:
-      "Panel analítico en tiempo real para visualizar métricas de rendimiento y exportar reportes.",
+      "Mi lista de deseos",
     stack: ["TypeScript", "React", "Node.js"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/JosefaRoca/",
+    demoUrl: "https://mi-lista-de-deseos-5cnbefqox-acme-0be4.vercel.app/",
+    repoUrl: "https://github.com/JosefaRoca/MiListaDeDeseos",
     accent: "from-zinc-200 to-stone-300",
     badge: "AI",
-  },
-  {
-    id: 3,
-    title: "App Móvil UX",
-    category: "Frontend",
-    description:
-      "Aplicación enfocada en productividad diaria con micro-interacciones y modo oscuro nativo.",
-    stack: ["React Native", "Framer Motion"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/JosefaRoca/",
-    accent: "from-rose-500 to-red-600 text-white",
-    badge: "02",
-  },
-  {
-    id: 4,
-    title: "Sistema de Gestión",
-    category: "Full Stack",
-    description:
-      "Plataforma web para administración de inventario, roles de usuario y control de ventas.",
-    stack: ["React", "PostgreSQL", "Express"],
-    demoUrl: "#",
-    repoUrl: "https://github.com/JosefaRoca/",
-    accent: "from-orange-500 via-neutral-900 to-sky-500 text-white",
-    badge: "GN",
   },
 ];
 
