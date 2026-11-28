@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+:root {
+  --paper: #fafafa;
+  --ink: #0f0f0f;
+  --mint: #c8e6c9;
+  --pink: #f4a6c1;
+  --coffee: #6f4e37;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
