@@ -59,7 +59,6 @@ export default function CredentialsSection() {
             </div>
             <div>
               <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--coffee)]">
-                02 / Formación
               </span>
               <h2 className="text-2xl font-black tracking-tight text-[var(--ink)]">
                 Estudios
@@ -104,7 +103,7 @@ export default function CredentialsSection() {
               </div>
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--coffee)]">
-                  03 / Credenciales
+
                 </span>
                 <h2 className="text-2xl font-black tracking-tight text-[var(--ink)]">
                   Certificaciones

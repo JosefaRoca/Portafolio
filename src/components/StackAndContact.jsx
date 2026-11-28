@@ -70,7 +70,6 @@ export default function StackAndContact() {
       <section id="stack" className="max-w-6xl mx-auto px-6 py-16">
         <div className="mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
-            05 / Herramientas
           </span>
           <h2 className="text-3xl font-black tracking-tight text-[var(--ink)] mt-1">
             Stack tecnológico
@@ -110,7 +109,6 @@ export default function StackAndContact() {
           className="bg-[var(--paper)] border border-[var(--coffee)]/10 rounded-[32px] p-8 sm:p-12 shadow-sm text-center"
         >
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
-            06 / Contacto
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)] mt-2">
             Construyamos algo juntos.
@@ -120,13 +118,6 @@ export default function StackAndContact() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 mt-8">
-            <a
-              href={`mailto:${email}`}
-              className="inline-flex items-center gap-2 bg-[var(--ink)] hover:bg-[var(--coffee)] text-[var(--paper)] text-sm font-medium px-6 py-3 rounded-full transition-colors active:scale-95"
-            >
-              <Mail className="w-4 h-4" />
-              Enviar correo
-            </a>
 
             <button
               type="button"

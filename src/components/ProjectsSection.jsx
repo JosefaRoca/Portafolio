@@ -6,7 +6,6 @@ const projectsData = [
   {
     id: 1,
     title: "Veterinaria San Marcos",
-    category: "Frontend & BackEnd",
     description:
       "El sitio web de la clínica veterinaria San Marcos ya está disponible en línea, con secciones informativas y de servicios desarrolladas con HTML, CSS y JavaScript.",
     stack: ["React", "Tailwind CSS", "Vite", "Api Rest", "Base de datos", "AWS"],
@@ -14,19 +13,18 @@ const projectsData = [
     repoUrl: "https://github.com/jocfapaz/Veterinaria_San_Marcos_Frontend",
     backendRepoUrl: "https://github.com/Ncatalanv/Veterinaria_San_Marcos_backend",
     accent: "from-[var(--mint-soft)] via-[var(--mint)] to-[var(--mint-deep)]",
-    badge: "01",
+    badge: "Frontend & BackEnd",
   },
   {
     id: 2,
-    title: "Wishlist",
-    category: "FrontEnd",
+    title: "Mi lista de deseos",
     description:
-      "Mi lista de deseos",
+      "Mini proyecto personal creado para aprender y demostrar el uso de React en una aplicación web real, simple y desplegada.La página funciona como una wishlist para cumpleaños y Navidad, donde se pueden explorar ideas de regalos, ver detalles, acceder a enlaces de compra y consultar tallas/gustos.",
     stack: ["TypeScript", "React", "Node.js"],
     demoUrl: "https://mi-lista-de-deseos-5cnbefqox-acme-0be4.vercel.app/",
     repoUrl: "https://github.com/JosefaRoca/MiListaDeDeseos",
     accent: "from-[var(--pink-soft)] via-[var(--pink)] to-[var(--pink-deep)]",
-    badge: "AI",
+    badge: "FrontEnd",
   },
 ];
 
@@ -35,7 +33,6 @@ export default function ProjectsSection() {
     <section id="proyectos" className="max-w-6xl mx-auto px-6 py-24">
       <div className="mb-12">
         <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
-          01 / Trabajo seleccionado
         </span>
         <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--ink)] mt-1">
           Proyectos destacados
