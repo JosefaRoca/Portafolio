@@ -1,5 +1,8 @@
 import Navbar from "./components/Navbar";
 import HeroTimeline from "./components/HeroTimeline";
+import ProjectsSection from "./components/ProjectsSection";
+import CredentialsSection from "./components/CredentialsSection";
+import StackAndContact from "./components/StackAndContact";
 
 export default function App() {
   return (
@@ -7,7 +10,9 @@ export default function App() {
       <Navbar />
       <main>
         <HeroTimeline />
-        {/* Aquí agregaremos tus secciones de Estudios, Certificaciones y Logros */}
+        <ProjectsSection />
+        <CredentialsSection />
+        <StackAndContact />
       </main>
     </div>
   );
