@@ -1,7 +1,12 @@
 import { useRef, useState } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import heroImage from "../assets/lirios.png";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowUpRight, FolderKanban, GraduationCap, Award, Trophy, Cpu } from "lucide-react";
 
 const menuKeys = [
   {
@@ -10,6 +15,7 @@ const menuKeys = [
     href: "#proyectos",
     detail: "Trabajo seleccionado y casos destacados.",
     tone: "mint",
+    icon: FolderKanban,
   },
   {
     id: 2,
@@ -17,6 +23,7 @@ const menuKeys = [
     href: "#estudios",
     detail: "Formación académica y especialidades.",
     tone: "pink",
+    icon: GraduationCap,
   },
   {
     id: 3,
@@ -24,6 +31,7 @@ const menuKeys = [
     href: "#certificaciones",
     detail: "Cursos y credenciales obtenidas.",
     tone: "coffee",
+    icon: Award,
   },
   {
     id: 4,
@@ -31,6 +39,7 @@ const menuKeys = [
     href: "#logros",
     detail: "Hitos, reconocimientos y métricas.",
     tone: "mint",
+    icon: Trophy,
   },
   {
     id: 5,
@@ -38,47 +47,188 @@ const menuKeys = [
     href: "#stack",
     detail: "Stack, herramientas y flujo de trabajo.",
     tone: "pink",
+    icon: Cpu,
   },
 ];
 
-const keyTones = {
+// Cada tono tiene: carcasa inferior (base), domo inflado (cap) y resplandor de sombra
+const butterTones = {
   mint: {
-    surface:
-      "from-[#eaf7ec] via-[#c8e6c9] to-[#a9d3ad] border-[#8cbd92]",
-    glow:
-      "0 0 8px #c8e6c9, 8px 8px 0 rgba(200,230,201,0.55), -6px -6px 0 rgba(111,78,55,0.18)",
+    base: "bg-[#79ab80]",
+    capBg:
+      "radial-gradient(120% 100% at 30% 15%, #ffffff 0%, #dcf5df 28%, #a6d8ad 75%, #84bd8c 100%)",
+    capShadow:
+      "inset 0 3px 4px rgba(255,255,255,0.95), inset 0 -8px 14px rgba(64,117,72,0.45), inset 0 -2px 5px rgba(255,255,255,0.7)",
+    ambientGlow: "rgba(132, 189, 140, 0.55)",
+    iconBg: "bg-white/60 text-[#2b5431]",
   },
   pink: {
-    surface:
-      "from-[#fdeaf1] via-[#f4a6c1] to-[#ec8eae] border-[#dd7c9c]",
-    glow:
-      "0 0 8px #f4a6c1, 8px 8px 0 rgba(244,166,193,0.55), -6px -6px 0 rgba(111,78,55,0.18)",
+    base: "bg-[#c96a8b]",
+    capBg:
+      "radial-gradient(120% 100% at 30% 15%, #ffffff 0%, #fde1eb 28%, #f29ab9 75%, #df7a9e 100%)",
+    capShadow:
+      "inset 0 3px 4px rgba(255,255,255,0.95), inset 0 -8px 14px rgba(168,61,99,0.45), inset 0 -2px 5px rgba(255,255,255,0.7)",
+    ambientGlow: "rgba(223, 122, 158, 0.55)",
+    iconBg: "bg-white/60 text-[#7d2444]",
   },
   coffee: {
-    surface:
-      "from-[#f2e7de] via-[#d3b69d] to-[#b08c70] border-[#97745a]",
-    glow:
-      "0 0 8px #b08c70, 8px 8px 0 rgba(176,140,112,0.55), -6px -6px 0 rgba(244,166,193,0.2)",
+    base: "bg-[#87644b]",
+    capBg:
+      "radial-gradient(120% 100% at 30% 15%, #fffaf6 0%, #edd9c8 28%, #c7a285 75%, #a88062 100%)",
+    capShadow:
+      "inset 0 3px 4px rgba(255,255,255,0.9), inset 0 -8px 14px rgba(99,66,42,0.5), inset 0 -2px 5px rgba(255,255,255,0.55)",
+    ambientGlow: "rgba(168, 128, 98, 0.55)",
+    iconBg: "bg-white/55 text-[#4a3120]",
   },
 };
 
-const reveal = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.2, 0.715, 0.205, 0.99] },
-  },
-};
+function ButterBubbleKey({ item, index, onActiveChange }) {
+  const keyRef = useRef(null);
+  const [hovered, setHovered] = useState(false);
+  const [pressed, setPressed] = useState(false);
+  const [glare, setGlare] = useState({ x: 35, y: 20 });
 
-const keyVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { type: "spring", stiffness: 320, damping: 22 },
-  },
-};
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), {
+    stiffness: 320,
+    damping: 20,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), {
+    stiffness: 320,
+    damping: 20,
+  });
+
+  const tone = butterTones[item.tone];
+  const Icon = item.icon;
+
+  const handleMouseMove = (e) => {
+    const rect = keyRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    mouseX.set(px - 0.5);
+    mouseY.set(py - 0.5);
+    setGlare({ x: px * 100, y: py * 100 });
+  };
+
+  const handleLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+    setGlare({ x: 35, y: 20 });
+    setHovered(false);
+    setPressed(false);
+    onActiveChange(null);
+  };
+
+  return (
+    <motion.a
+      ref={keyRef}
+      href={item.href}
+      aria-label={`Ir a ${item.label}`}
+      initial={{ opacity: 0, y: 36, scale: 0.9 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{
+        type: "spring",
+        stiffness: 280,
+        damping: 20,
+        delay: 0.18 + index * 0.07,
+      }}
+      onMouseEnter={() => {
+        setHovered(true);
+        onActiveChange(index);
+      }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleLeave}
+      onPointerDown={() => setPressed(true)}
+      onPointerUp={() => setPressed(false)}
+      onFocus={() => onActiveChange(index)}
+      onBlur={() => onActiveChange(null)}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 900,
+      }}
+      className="group relative block aspect-square cursor-pointer select-none focus-visible:outline-none"
+    >
+      {/* Sombra difusa de color proyectada en la mesa */}
+      <motion.span
+        aria-hidden="true"
+        animate={{
+          opacity: pressed ? 0.35 : hovered ? 0.9 : 0.55,
+          scale: pressed ? 0.92 : hovered ? 1.04 : 0.96,
+          y: pressed ? 4 : hovered ? 16 : 10,
+        }}
+        transition={{ type: "spring", stiffness: 360, damping: 22 }}
+        style={{ background: tone.ambientGlow }}
+        className="pointer-events-none absolute inset-x-3 bottom-0 h-10 rounded-full blur-xl"
+      />
+
+      {/* Base extruida (el cuerpo sólido de la tecla) */}
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 translate-y-[9px] rounded-[28%] shadow-[0_10px_20px_rgba(0,0,0,0.16)] ${tone.base}`}
+      />
+
+      {/* Tapa superior inflada tipo burbuja glossy (la que se hunde y rebota) */}
+      <motion.div
+        animate={{
+          y: pressed ? 8 : hovered ? -6 : 0,
+          scaleX: pressed ? 1.03 : 1,
+          scaleY: pressed ? 0.96 : 1,
+        }}
+        transition={{ type: "spring", stiffness: 520, damping: 24 }}
+        style={{
+          background: tone.capBg,
+          boxShadow: tone.capShadow,
+        }}
+        className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28%] border border-white/85 p-4 sm:p-5"
+      >
+        {/* Capa 1: Reflejo curvo de domo cristalino arriba */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute left-[10%] top-[5%] h-[38%] w-[80%] rounded-[100%] bg-gradient-to-b from-white/95 via-white/40 to-transparent blur-[0.5px]"
+        />
+
+        {/* Capa 2: Destello especular móvil que sigue el cursor */}
+        <span
+          aria-hidden="true"
+          style={{
+            background: `radial-gradient(circle 80px at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.75), transparent 70%)`,
+          }}
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+        />
+
+        {/* Capa 3: Luz rebotada en el borde inferior (efecto volumen 3D) */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-[18%] bottom-[5%] h-[10%] rounded-full bg-white/55 blur-[3px]"
+        />
+
+        {/* Fila superior: Ícono estilo dije + flecha */}
+        <div className="relative z-10 flex items-start justify-between">
+          <span
+            className={`flex h-9 w-9 items-center justify-center rounded-2xl shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),0_3px_8px_rgba(0,0,0,0.08)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${tone.iconBg}`}
+          >
+            <Icon className="h-4 w-4" />
+          </span>
+
+          <ArrowUpRight className="h-4 w-4 text-neutral-800/45 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900" />
+        </div>
+
+        {/* Fila inferior: Número + Etiqueta */}
+        <div className="relative z-10">
+          <span className="block font-mono text-[10px] tracking-[0.18em] text-neutral-900/45">
+            {String(item.id).padStart(2, "0")}
+          </span>
+          <span className="block text-[14px] font-bold leading-tight tracking-tight text-neutral-900 sm:text-[15px]">
+            {item.label}
+          </span>
+        </div>
+      </motion.div>
+    </motion.a>
+  );
+}
 
 export default function InteractiveMenu() {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -99,106 +249,42 @@ export default function InteractiveMenu() {
     <section
       ref={sectionRef}
       onPointerMove={handlePointerMove}
-      className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#D6D6D6] to-[var(--paper)] px-5 pb-20 pt-28 sm:px-10 sm:pt-32"
+      className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#DFDFDF] to-[var(--paper,#F4F4F2)] px-5 pb-20 pt-28 sm:px-10 sm:pt-32"
     >
-      <span className="absolute left-5 top-8 z-10 text-sm font-semibold tracking-tight text-[var(--ink)] sm:left-10 sm:top-10">
-        Josefa.
-      </span>
-
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-[42%] h-[clamp(260px,42vw,440px)] w-[clamp(260px,42vw,440px)] -translate-x-1/2 -translate-y-1/2">
-          <motion.img
-            src={heroImage}
-            alt=""
-            animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            className="h-full w-full object-contain opacity-90 drop-shadow-[0_30px_50px_rgba(111,78,55,0.25)]"
-          />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent via-[var(--paper)]/60 to-[var(--paper)]" />
-      </div>
-
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center">
-        <motion.span
-          variants={reveal}
-          initial="hidden"
-          animate="visible"
-          className="font-mono text-[11px] uppercase tracking-[0.3em] text-[var(--coffee)]"
-        >
-          01 / Menú interactivo
-        </motion.span>
-
         <motion.h1
-          variants={reveal}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.1 }}
-          className="mt-6 max-w-5xl text-center text-[clamp(3rem,8vw,7.5rem)] font-normal leading-[0.95] tracking-[-0.035em] text-[var(--ink)]"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.2, 0.715, 0.205, 0.99] }}
+          className="mt-6 max-w-5xl text-center text-[clamp(3rem,8vw,7.5rem)] font-normal leading-[0.95] tracking-[-0.035em] text-[var(--ink,#161616)]"
         >
-          Elige por dónde <span className="text-[var(--coffee)]">empezar.</span>
+          Elige por dónde{" "}
+          <span className="text-[var(--coffee,#8C6245)]">empezar.</span>
         </motion.h1>
 
         <motion.p
-          variants={reveal}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.2 }}
-          className="mt-6 max-w-lg text-center text-base leading-relaxed tracking-[0.01em] text-[var(--ink)]/55 sm:text-lg"
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.12 }}
+          className="mt-6 max-w-lg text-center text-base leading-relaxed text-neutral-600 sm:text-lg"
         >
           Cinco teclas, cinco historias. Pulsa una y sigue el rastro.
         </motion.p>
 
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } },
-          }}
-          className="mt-14 grid w-full max-w-4xl grid-cols-2 gap-5 sm:grid-cols-5 sm:gap-6"
-        >
-          {menuKeys.map((item, index) => {
-            const tone = keyTones[item.tone];
-            const isActive = activeIndex === index;
-            return (
-              <motion.a
-                key={item.id}
-                href={item.href}
-                aria-label={`Ir a ${item.label}`}
-                variants={keyVariants}
-                onMouseEnter={() => setActiveIndex(index)}
-                onMouseLeave={() => setActiveIndex(null)}
-                onFocus={() => setActiveIndex(index)}
-                onBlur={() => setActiveIndex(null)}
-                whileHover={{ y: -8, boxShadow: tone.glow }}
-                whileTap={{
-                  y: 6,
-                  scale: 0.97,
-                  boxShadow: "0 2px 0 rgba(15,15,15,0.18)",
-                }}
-                transition={{ type: "spring", stiffness: 420, damping: 24 }}
-                className={`group relative flex aspect-square flex-col justify-between rounded-[22.4%] border bg-gradient-to-br p-4 shadow-[0_8px_0_rgba(15,15,15,0.16),0_18px_30px_rgba(15,15,15,0.12),inset_0_2px_6px_rgba(255,255,255,0.7)] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--coffee)] focus-visible:ring-offset-4 focus-visible:ring-offset-[var(--paper)] sm:p-5 ${tone.surface}`}
-              >
-                <motion.span
-                  aria-hidden="true"
-                  animate={{ opacity: isActive ? 1 : 0 }}
-                  transition={{ duration: 0.3 }}
-                  style={{ boxShadow: tone.glow }}
-                  className="pointer-events-none absolute -inset-2 rounded-[26%]"
-                />
-                <span className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] text-[var(--ink)]/45">
-                  {String(item.id).padStart(2, "0")}
-                  <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-                </span>
-                <span className="relative z-10 text-[13px] font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-[15px]">
-                  {item.label}
-                </span>
-              </motion.a>
-            );
-          })}
-        </motion.div>
+        {/* Grid de 5 teclas-burbuja */}
+        <div className="mt-14 grid w-full max-w-4xl grid-cols-2 gap-6 sm:grid-cols-5 sm:gap-7">
+          {menuKeys.map((item, index) => (
+            <ButterBubbleKey
+              key={item.id}
+              item={item}
+              index={index}
+              onActiveChange={setActiveIndex}
+            />
+          ))}
+        </div>
 
-        <div className="relative z-10 mt-12 h-7 text-center">
+        {/* Descripción dinámica inferior */}
+        <div className="relative z-10 mt-14 h-7 text-center">
           <AnimatePresence mode="wait">
             <motion.p
               key={activeIndex ?? "idle"}
@@ -206,14 +292,14 @@ export default function InteractiveMenu() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="text-sm font-medium tracking-[0.02em] text-[var(--ink)]/70 sm:text-base"
+              className="text-sm font-medium text-neutral-700 sm:text-base"
             >
               {activeIndex === null ? (
                 "Pasa el cursor y pulsa una tecla para explorar"
               ) : (
                 <>
                   {menuKeys[activeIndex].label} —{" "}
-                  <span className="text-[var(--ink)]/40">
+                  <span className="text-neutral-400">
                     {menuKeys[activeIndex].detail}
                   </span>
                 </>
@@ -223,6 +309,7 @@ export default function InteractiveMenu() {
         </div>
       </div>
 
+      {/* Etiqueta "Explorar" que sigue el cursor */}
       <motion.div
         aria-hidden="true"
         style={{ x: springX, y: springY }}
@@ -234,7 +321,7 @@ export default function InteractiveMenu() {
             scale: activeIndex === null ? 0.6 : 1,
           }}
           transition={{ duration: 0.2 }}
-          className="absolute left-4 top-4 whitespace-nowrap rounded-xl bg-[var(--ink)] px-3 py-2 text-[11px] font-medium tracking-wide text-[var(--paper)] shadow-lg"
+          className="absolute left-5 top-5 whitespace-nowrap rounded-full bg-[var(--ink,#161616)] px-3.5 py-1.5 text-[11px] font-medium tracking-wide text-white shadow-lg"
         >
           Explorar
         </motion.span>
