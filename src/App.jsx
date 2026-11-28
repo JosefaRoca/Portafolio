@@ -6,7 +6,7 @@ import StackAndContact from "./components/StackAndContact";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#EAEAEA] selection:bg-neutral-900 selection:text-white">
+    <div className="min-h-screen bg-[var(--paper)] selection:bg-[var(--mint)] selection:text-[var(--ink)]">
       <TopActions />
       <main>
         <InteractiveMenu />

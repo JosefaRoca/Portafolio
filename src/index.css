@@ -4,8 +4,14 @@
   --paper: #fafafa;
   --ink: #0f0f0f;
   --mint: #c8e6c9;
+  --mint-soft: #eaf7ec;
+  --mint-deep: #a9d3ad;
   --pink: #f4a6c1;
+  --pink-soft: #fdeaf1;
+  --pink-deep: #ec8eae;
   --coffee: #6f4e37;
+  --coffee-soft: #f2e7de;
+  --coffee-deep: #b08c70;
 }
 
 html {
