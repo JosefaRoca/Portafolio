@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Copy, Check, Mail } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
 const stackGroups = [

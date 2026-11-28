@@ -6,7 +6,8 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowUpRight, FolderKanban, GraduationCap, Award, Trophy, Cpu } from "lucide-react";
+import { ArrowUpRight, GraduationCap, Award, Trophy, Cpu } from "lucide-react";
+import codigoImage from "../assets/codigo.png";
 
 const menuKeys = [
   {
@@ -14,8 +15,11 @@ const menuKeys = [
     label: "Proyectos",
     href: "#proyectos",
     detail: "Trabajo seleccionado y casos destacados.",
-    tone: "mint",
-    icon: FolderKanban,
+    image: codigoImage,
+    mode: "photo",
+    bgColor: "#F9D6E2",
+    baseColor: "#D982A0",
+    tint: "#F4A6C1",
   },
   {
     id: 2,
@@ -82,6 +86,14 @@ const butterTones = {
   },
 };
 
+function withAlpha(hex, alpha) {
+  const value = hex.replace("#", "");
+  const r = parseInt(value.slice(0, 2), 16);
+  const g = parseInt(value.slice(2, 4), 16);
+  const b = parseInt(value.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 function ButterBubbleKey({ item, index, onActiveChange }) {
   const keyRef = useRef(null);
   const [hovered, setHovered] = useState(false);
@@ -99,8 +111,20 @@ function ButterBubbleKey({ item, index, onActiveChange }) {
     damping: 20,
   });
 
-  const tone = butterTones[item.tone];
+  const photoMode = item.mode === "photo";
+  const tone = butterTones[item.tone] ?? butterTones.pink;
   const Icon = item.icon;
+  const baseClass = photoMode ? "" : tone.base;
+  const baseStyle = photoMode ? { backgroundColor: item.baseColor } : undefined;
+  const capBg = photoMode
+    ? `radial-gradient(120% 100% at 30% 15%, #ffffff 0%, ${item.bgColor} 32%, ${item.tint} 100%)`
+    : tone.capBg;
+  const capShadow = photoMode
+    ? `inset 0 3px 4px rgba(255,255,255,0.95), inset 0 -8px 14px ${withAlpha(item.baseColor, 0.5)}, inset 0 -2px 5px rgba(255,255,255,0.7)`
+    : tone.capShadow;
+  const ambientGlow = photoMode
+    ? withAlpha(item.tint, 0.55)
+    : tone.ambientGlow;
 
   const handleMouseMove = (e) => {
     const rect = keyRef.current?.getBoundingClientRect();
@@ -160,14 +184,15 @@ function ButterBubbleKey({ item, index, onActiveChange }) {
           y: pressed ? 4 : hovered ? 16 : 10,
         }}
         transition={{ type: "spring", stiffness: 360, damping: 22 }}
-        style={{ background: tone.ambientGlow }}
+        style={{ background: ambientGlow }}
         className="pointer-events-none absolute inset-x-3 bottom-0 h-10 rounded-full blur-xl"
       />
 
       {/* Base extruida (el cuerpo sólido de la tecla) */}
       <span
         aria-hidden="true"
-        className={`absolute inset-0 translate-y-[9px] rounded-[28%] shadow-[0_10px_20px_rgba(0,0,0,0.16)] ${tone.base}`}
+        style={baseStyle}
+        className={`absolute inset-0 translate-y-[9px] rounded-[28%] shadow-[0_10px_20px_rgba(0,0,0,0.16)] ${baseClass}`}
       />
 
       {/* Tapa superior inflada tipo burbuja glossy (la que se hunde y rebota) */}
@@ -179,11 +204,22 @@ function ButterBubbleKey({ item, index, onActiveChange }) {
         }}
         transition={{ type: "spring", stiffness: 520, damping: 24 }}
         style={{
-          background: tone.capBg,
-          boxShadow: tone.capShadow,
+          background: capBg,
+          boxShadow: capShadow,
         }}
         className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[28%] border border-white/85 p-4 sm:p-5"
       >
+        {photoMode && (
+          <>
+            <img
+              src={item.image}
+              alt=""
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+            <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+          </>
+        )}
+
         {/* Capa 1: Reflejo curvo de domo cristalino arriba */}
         <span
           aria-hidden="true"
@@ -207,11 +243,15 @@ function ButterBubbleKey({ item, index, onActiveChange }) {
 
         {/* Fila superior: Ícono estilo dije + flecha */}
         <div className="relative z-10 flex items-start justify-between">
-          <span
-            className={`flex h-9 w-9 items-center justify-center rounded-2xl shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),0_3px_8px_rgba(0,0,0,0.08)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${tone.iconBg}`}
-          >
-            <Icon className="h-4 w-4" />
-          </span>
+          {photoMode ? (
+            <span className="h-9 w-9" />
+          ) : (
+            <span
+              className={`flex h-9 w-9 items-center justify-center rounded-2xl shadow-[inset_0_2px_4px_rgba(255,255,255,0.9),0_3px_8px_rgba(0,0,0,0.08)] backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${tone.iconBg}`}
+            >
+              <Icon className="h-4 w-4" />
+            </span>
+          )}
 
           <ArrowUpRight className="h-4 w-4 text-neutral-800/45 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900" />
         </div>
