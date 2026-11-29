@@ -72,13 +72,13 @@ export default function StackAndContact() {
 
   return (
     <>
-      {/* STACK TECNOLÓGICO */}
+      {/* TECNOLOGÍA */}
       <section id="stack" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--mint-soft)]/55 to-[var(--pink-soft)]/55 px-6 py-16">
         <div className="mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
           </span>
           <h2 className="text-3xl font-black tracking-tight text-[var(--ink)] mt-1">
-            Stack tecnológico
+            Tecnología
           </h2>
         </div>
 
