@@ -1,30 +1,65 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Copy, Check } from "lucide-react";
+import {
+  SiReact,
+  SiVite,
+  SiJavascript,
+  SiTypescript,
+  SiTailwindcss,
+  SiFramer,
+  SiNodedotjs,
+  SiPostgresql,
+  SiMysql,
+  SiOpenapiinitiative,
+  SiGit,
+  SiGithub,
+  SiFigma,
+  SiVercel,
+} from "react-icons/si";
+import { VscCode } from "react-icons/vsc";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
 const stackGroups = [
   {
     category: "Frontend",
     tone: "mint",
-    items: ["React", "Vite", "JavaScript (ES6+)", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    items: [
+      { name: "React", Icon: SiReact, color: "#61DAFB" },
+      { name: "Vite", Icon: SiVite, color: "#646CFF" },
+      { name: "JavaScript (ES6+)", Icon: SiJavascript, color: "#F7DF1E" },
+      { name: "TypeScript", Icon: SiTypescript, color: "#3178C6" },
+      { name: "Tailwind CSS", Icon: SiTailwindcss, color: "#06B6D4" },
+      { name: "Framer Motion", Icon: SiFramer, color: "#0055FF" },
+    ],
   },
   {
     category: "Backend & Datos",
     tone: "pink",
-    items: ["Node.js", "PostgreSQL", "MySQL", "APIs REST"],
+    items: [
+      { name: "Node.js", Icon: SiNodedotjs, color: "#339933" },
+      { name: "PostgreSQL", Icon: SiPostgresql, color: "#4169E1" },
+      { name: "MySQL", Icon: SiMysql, color: "#4479A1" },
+      { name: "APIs REST", Icon: SiOpenapiinitiative, color: "#001B4D" },
+    ],
   },
   {
     category: "Herramientas & Diseño",
     tone: "coffee",
-    items: ["Git", "GitHub", "Figma", "VS Code", "Vercel"],
+    items: [
+      { name: "Git", Icon: SiGit, color: "#F05032" },
+      { name: "GitHub", Icon: SiGithub, color: "#181717" },
+      { name: "Figma", Icon: SiFigma, color: "#F24E1E" },
+      { name: "VS Code", Icon: VscCode, color: "#007ACC" },
+      { name: "Vercel", Icon: SiVercel, color: "#000000" },
+    ],
   },
 ];
 
 const chipTones = {
-  mint: "border border-[var(--mint)]/40 bg-[var(--mint)]/35 text-[var(--ink)]",
-  pink: "border border-[var(--pink)]/45 bg-[var(--pink)]/40 text-[var(--ink)]",
-  coffee: "border border-[var(--coffee)]/20 bg-[var(--coffee-soft)] text-[var(--coffee)]",
+  mint: "border-[var(--mint)]/40 bg-white/80 hover:border-[var(--mint-deep)] hover:bg-[var(--mint)]/30 hover:shadow-[0_14px_28px_-10px_rgba(127,178,173,0.8)]",
+  pink: "border-[var(--pink)]/45 bg-white/80 hover:border-[var(--pink-deep)] hover:bg-[var(--pink)]/35 hover:shadow-[0_14px_28px_-10px_rgba(227,162,184,0.8)]",
+  coffee: "border-[var(--coffee)]/20 bg-white/80 hover:border-[var(--coffee)]/60 hover:bg-[var(--coffee-soft)] hover:shadow-[0_14px_28px_-10px_rgba(176,140,112,0.7)]",
 };
 
 const cardTones = {
@@ -78,7 +113,7 @@ export default function StackAndContact() {
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
           </span>
           <h2 className="text-3xl font-black tracking-tight text-[var(--ink)] mt-1">
-            Tecnología
+            Tecnologías
           </h2>
         </div>
 
@@ -91,14 +126,26 @@ export default function StackAndContact() {
               <h3 className="text-sm font-mono uppercase tracking-wider text-[var(--coffee)] mb-4">
                 {group.category}
               </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((tech) => (
-                  <span
-                    key={tech}
-                    className={`px-3.5 py-1.5 rounded-full text-sm font-medium ${chipTones[group.tone]}`}
+              <div className="flex flex-wrap gap-3">
+                {group.items.map(({ name, Icon, color }) => (
+                  <motion.div
+                    key={name}
+                    tabIndex={0}
+                    role="img"
+                    aria-label={name}
+                    whileHover={{ y: -6, scale: 1.12, rotate: -6 }}
+                    whileFocus={{ y: -6, scale: 1.12, rotate: -6 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                    className={`group relative flex h-14 w-14 cursor-default items-center justify-center rounded-2xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--coffee)]/40 ${chipTones[group.tone]}`}
                   >
-                    {tech}
-                  </span>
+                    <Icon color={color} className="h-7 w-7" aria-hidden="true" />
+                    <span
+                      role="tooltip"
+                      className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--ink)] px-2.5 py-1 text-[11px] font-medium text-[var(--paper)] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      {name}
+                    </span>
+                  </motion.div>
                 ))}
               </div>
             </div>
