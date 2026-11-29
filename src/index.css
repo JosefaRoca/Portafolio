@@ -21,16 +21,17 @@ html {
    ========================================= */
 .type {
   display: inline-block;
-  overflow: hidden;                         /* Esconde el texto que aún no se escribe */
-  white-space: nowrap;                      /* Evita que el texto baje a otra línea */
+  overflow: hidden;
+  white-space: nowrap;
   vertical-align: bottom;
-  padding-right: 4px;                       /* Espacio para que no se corte la última letra */
-  border-right: 2px solid var(--ink, #52352d); /* Línea vertical que simula el cursor */
-  font-family: "Playfair Display", serif;   /* Tipografía del texto animado */
-  max-width: 0ch;                           /* Empieza cerrado en 0 caracteres */
+  line-height: 1.35;                           /* Da aire arriba y abajo para la colita de la J */
+  padding: 0 4px 6px 2px;                      /* Espacio extra abajo (6px) y a los lados */
+  border-right: 2px solid var(--ink, #52352d);
+  font-family: "Playfair Display", serif;
+  max-width: 0ch;
   animation:
-    typing 5s steps(20, end) forwards,      /* Velocidad (5s) y pasos de escritura */
-    blink 0.85s step-end infinite;          /* Velocidad de parpadeo del cursor */
+    typing 6s steps(20, end) infinite,
+    blink 0.85s step-end infinite;
 }
 
 /* Animación que va abriendo el ancho del texto */
