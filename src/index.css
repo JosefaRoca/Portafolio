@@ -43,3 +43,66 @@ html {
     max-width: 35ch; /* Súbelo si tu texto es más largo */
   }
 }
+
+.card {
+  width: 100%;
+  height: 430px;
+  background: linear-gradient(135deg, rgba(177, 212, 208, 0.45), rgba(244, 201, 214, 0.45));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: all 0.4s ease;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px -10px rgba(111, 78, 55, 0.14);
+  overflow: hidden;
+  position: relative;
+}
+
+.card:hover {
+  border-radius: 24px;
+  cursor: pointer;
+  transform: scale(1.03);
+  box-shadow: 0 22px 45px -12px rgba(111, 78, 55, 0.22);
+  background: var(--paper, #faf9f7);
+}
+
+.first-content {
+  height: 100%;
+  width: 100%;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  opacity: 1;
+  overflow: hidden;
+}
+
+.card:hover .first-content {
+  height: 0px;
+  padding: 0;
+  opacity: 0;
+}
+
+.second-content {
+  height: 0%;
+  width: 100%;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0 1.75rem;
+  border-radius: 24px;
+  transition: all 0.4s ease;
+  transform: rotate(90deg) scale(-1);
+  overflow: hidden;
+}
+
+.card:hover .second-content {
+  opacity: 1;
+  height: 100%;
+  padding: 1.75rem;
+  transform: rotate(0deg) scale(1);
+  overflow-y: auto;
+}
