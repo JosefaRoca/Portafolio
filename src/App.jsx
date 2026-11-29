@@ -20,7 +20,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-b from-[var(--mint-soft)] via-[var(--paper)] to-[var(--pink-soft)] selection:bg-[var(--mint)] selection:text-[var(--ink)]">
+    <div className="relative min-h-screen bg-[var(--surface)] selection:bg-[var(--accent)] selection:text-[var(--ink)]">
       {/* Animación de estrellas fija en toda la página */}
       <StarBackground />
 

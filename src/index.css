@@ -1,90 +1,98 @@
+/* =========================================
+   1. CONFIGURACIÓN BASE Y TAILWIND
+   ========================================= */
 @import "tailwindcss";
 
+/* Paleta de colores global (variables que usas con var(--nombre)) */
 :root {
-  --paper: #fbf9fa;
-  --ink: #1f1f1f;
-  --mint: #b1d4d0;
-  --mint-soft: #e6f2f0;
-  --mint-deep: #7fb2ad;
-  --pink: #f4c9d6;
-  --pink-soft: #fce9ef;
-  --pink-deep: #e3a2b8;
-  --coffee: #6f4e37;
-  --coffee-soft: #f2e7de;
-  --coffee-deep: #b08c70;
+  --surface: #f7cac9;
+  --accent: #8a9a5b;
+  --ink: #52352d;
 }
 
+/* Comportamiento general del scroll en toda la página */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-
+  scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el Navbar */
+  scroll-padding-top: 6rem;/* Espacio arriba para que el Navbar no tape los títulos */
 }
 
+/* =========================================
+   2. EFECTO MÁQUINA DE ESCRIBIR 
+   ========================================= */
 .type {
   display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
+  overflow: hidden;                         /* Esconde el texto que aún no se escribe */
+  white-space: nowrap;                      /* Evita que el texto baje a otra línea */
   vertical-align: bottom;
-  padding-right: 4px;
-  border-right: 2px solid var(--ink, #1f1f1f);
-  font-family: "Playfair Display", serif; /* <-- Aquí va tu nueva fuente */
-  max-width: 0ch;
+  padding-right: 4px;                       /* Espacio para que no se corte la última letra */
+  border-right: 2px solid var(--ink, #52352d); /* Línea vertical que simula el cursor */
+  font-family: "Playfair Display", serif;   /* Tipografía del texto animado */
+  max-width: 0ch;                           /* Empieza cerrado en 0 caracteres */
   animation:
-    typing 5s steps(20, end) forwards,
-    blink 0.85s step-end infinite;
-    
+    typing 5s steps(20, end) forwards,      /* Velocidad (5s) y pasos de escritura */
+    blink 0.85s step-end infinite;          /* Velocidad de parpadeo del cursor */
 }
 
+/* Animación que va abriendo el ancho del texto */
 @keyframes typing {
   from {
     max-width: 0ch;
   }
   to {
-    max-width: 35ch; /* Súbelo si tu texto es más largo */
+    max-width: 35ch; /* Ancho máximo final (súbelo si alargas el texto) */
   }
 }
 
+/* =========================================
+   3. TARJETAS INTERACTIVAS (Estudios y Certificaciones)
+   ========================================= */
+
+/* Caja principal de la tarjeta en estado normal */
 .card {
   width: 100%;
-  height: 430px;
-  background: linear-gradient(135deg, rgba(177, 212, 208, 0.45), rgba(244, 201, 214, 0.45));
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  transition: all 0.4s ease;
-  border-radius: 28px;
-  box-shadow: 0 15px 35px -10px rgba(111, 78, 55, 0.14);
+  height: 430px; /* Alto de la tarjeta (bájalo a 360px si la ves muy alta) */
+  background: linear-gradient(135deg, rgba(247, 202, 201, 0.45), rgba(138, 154, 91, 0.45)); /* Fondo degradado rosa/verde */
+  backdrop-filter: blur(10px); /* Efecto vidrio esmerilado */
+  border: 1px solid rgba(82, 53, 45, 0.2);
+  transition: all 0.4s ease;   /* Velocidad de la animación al pasar el mouse */
+  border-radius: 28px;         /* Redondeo de esquinas */
+  box-shadow: 0 15px 35px -10px rgba(82, 53, 45, 0.14); /* Sombra suave */
   overflow: hidden;
   position: relative;
 }
 
+/* Cambios en la caja principal al pasar el cursor encima */
 .card:hover {
   border-radius: 24px;
   cursor: pointer;
-  transform: scale(1.03);
-  box-shadow: 0 22px 45px -12px rgba(111, 78, 55, 0.22);
-  background: var(--paper, #faf9f7);
+  transform: scale(1.03); /* Agranda ligeramente la tarjeta */
+  box-shadow: 0 22px 45px -12px rgba(82, 53, 45, 0.22); /* Sombra más marcada */
+  background: var(--surface, #f7cac9); /* Fondo sólido para leer bien el contenido */
 }
 
+/* Portada de la tarjeta (ícono + título que se ven primero) */
 .first-content {
   height: 100%;
   width: 100%;
   transition: all 0.4s ease;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content: center; /* Centra verticalmente */
+  align-items: center;     /* Centra horizontalmente */
   text-align: center;
   padding: 2rem;
   opacity: 1;
   overflow: hidden;
 }
 
+/* Esconde la portada al pasar el cursor */
 .card:hover .first-content {
   height: 0px;
   padding: 0;
   opacity: 0;
 }
 
+/* Contenido interno (fechas, detalles) oculto por defecto */
 .second-content {
   height: 0%;
   width: 100%;
@@ -95,14 +103,15 @@ html {
   padding: 0 1.75rem;
   border-radius: 24px;
   transition: all 0.4s ease;
-  transform: rotate(90deg) scale(-1);
+  transform: rotate(90deg) scale(-1); /* Posición girada antes de aparecer */
   overflow: hidden;
 }
 
+/* Muestra y endereza el contenido interno al pasar el cursor */
 .card:hover .second-content {
   opacity: 1;
   height: 100%;
   padding: 1.75rem;
-  transform: rotate(0deg) scale(1);
-  overflow-y: auto;
+  transform: rotate(0deg) scale(1); /* Vuelve a su orientación normal */
+  overflow-y: auto; /* Permite hacer scroll interno si hay mucho texto */
 }
