@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { GithubIcon } from "./BrandIcons";
@@ -6,11 +6,27 @@ import { GithubIcon } from "./BrandIcons";
 const navLinks = [
   { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Proyectos", href: "#proyectos" },
+  { label: "Estudios y Certificaciones", href: "#estudios" },
+  { label: "Logros", href: "#logros" },
   { label: "Tecnologías", href: "#stack" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches,
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const handleChange = (event) => {
+      setIsDesktop(event.matches);
+      setMenuOpen(false);
+    };
+
+    media.addEventListener("change", handleChange);
+    return () => media.removeEventListener("change", handleChange);
+  }, []);
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
@@ -23,17 +39,19 @@ export default function Navbar() {
           Josefa.
         </a>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-1 md:flex">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[var(--ink)]/70 transition-colors hover:bg-gradient-to-r hover:from-[var(--accent)]/45 hover:to-[var(--surface)]/70 hover:text-[var(--ink)]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+        {isDesktop && (
+          <nav aria-label="Navegación principal" className="flex items-center gap-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[var(--ink)]/70 transition-colors hover:bg-gradient-to-r hover:from-[var(--accent)]/45 hover:to-[var(--surface)]/70 hover:text-[var(--ink)]"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
 
         <div className="flex items-center gap-2">
           <a
@@ -53,27 +71,29 @@ export default function Navbar() {
             Contactar
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            aria-expanded={menuOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] md:hidden"
-          >
-            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          {!isDesktop && (
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={menuOpen}
+              className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)]"
+            >
+              {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            </button>
+          )}
         </div>
       </div>
 
       <AnimatePresence>
-        {menuOpen && (
+        {!isDesktop && menuOpen && (
           <motion.nav
             aria-label="Navegación principal móvil"
             initial={{ opacity: 0, y: -12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-[var(--accent)]/35 bg-[var(--surface)]/95 p-4 shadow-[0_20px_45px_-15px_rgba(82,53,45,0.35)] backdrop-blur-md md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-[var(--accent)]/35 bg-[var(--surface)]/95 p-4 shadow-[0_20px_45px_-15px_rgba(82,53,45,0.35)] backdrop-blur-md"
           >
             <ul className="flex flex-col gap-1">
               {navLinks.map((link) => (

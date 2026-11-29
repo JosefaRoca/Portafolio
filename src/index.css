@@ -1,32 +1,47 @@
 /* =========================================
-   1. CONFIGURACIÓN BASE Y TAILWIND
+   1. CONFIGURACIÓN BASE Y NUEVA PALETA (#544915 + #EBC2B9)
    ========================================= */
 @import "tailwindcss";
 
-/* Paleta de colores global (variables que usas con var(--nombre)) */
 :root {
-  --surface: #f7cac9;
-  --accent: #8a9a5b;
-  --ink: #52352d;
+  /* Colores principales */
+  --paper: #fcf7f5;        /* Fondo crema rosado muy suave */
+  --surface: #fcf7f5;      /* Fondo para el Navbar */
+  --ink: #38300e;          /* Texto principal (oliva muy oscuro, alta legibilidad) */
+
+  /* Gama Rosa Empolvado (#EBC2B9) */
+  --pink: #ebc2b9;         /* Tu color principal claro */
+  --accent: #ebc2b9;       /* Acento para botones y bordes del Navbar */
+  --pink-soft: #f8eae6;    /* Rosa ultra suave para fondos y tarjetas */
+  --pink-deep: #d49e92;    /* Rosa más intenso para hovers y detalles */
+
+  /* Gama Oliva / Tierra (#544915) */
+  --coffee: #544915;       /* Tu color principal oscuro */
+  --coffee-soft: #efeadd;  /* Crema oliva suave */
+  --coffee-deep: #3d350f;  /* Oliva más profundo */
+
+  /* Reemplazo armónico de los antiguos tonos menta (ahora oliva suave/arena) */
+  --mint: #ded8be;         /* Oliva claro para íconos y líneas */
+  --mint-soft: #f4f1e6;    /* Arena muy clara para el degradado del fondo */
+  --mint-deep: #7a6b24;    /* Oliva dorado medio para degradados de texto */
 }
 
-/* Comportamiento general del scroll en toda la página */
 html {
-  scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el Navbar */
-  scroll-padding-top: 6rem;/* Espacio arriba para que el Navbar no tape los títulos */
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 /* =========================================
-   2. EFECTO MÁQUINA DE ESCRIBIR 
+   2. EFECTO MÁQUINA DE ESCRIBIR (LOOP INFINITO)
    ========================================= */
 .type {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
   vertical-align: bottom;
-  line-height: 1.35;                           /* Da aire arriba y abajo para la colita de la J */
-  padding: 0 4px 6px 2px;                      /* Espacio extra abajo (6px) y a los lados */
-  border-right: 2px solid var(--ink, #52352d);
+  line-height: 1.35;
+  padding: 0 4px 6px 2px;
+  border-right: 2px solid var(--coffee);       /* Cursor en #544915 */
   font-family: "Playfair Display", serif;
   max-width: 0ch;
   animation:
@@ -34,66 +49,61 @@ html {
     blink 0.85s step-end infinite;
 }
 
-/* Animación que va abriendo el ancho del texto */
 @keyframes typing {
-  from {
-    max-width: 0ch;
-  }
-  to {
-    max-width: 35ch; /* Ancho máximo final (súbelo si alargas el texto) */
-  }
+  0%, 10% { max-width: 0ch; }
+  45%, 75% { max-width: 35ch; }
+  95%, 100% { max-width: 0ch; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
 }
 
 /* =========================================
    3. TARJETAS INTERACTIVAS (Estudios y Certificaciones)
    ========================================= */
-
-/* Caja principal de la tarjeta en estado normal */
 .card {
   width: 100%;
-  height: 430px; /* Alto de la tarjeta (bájalo a 360px si la ves muy alta) */
-  background: linear-gradient(135deg, rgba(247, 202, 201, 0.45), rgba(138, 154, 91, 0.45)); /* Fondo degradado rosa/verde */
-  backdrop-filter: blur(10px); /* Efecto vidrio esmerilado */
-  border: 1px solid rgba(82, 53, 45, 0.2);
-  transition: all 0.4s ease;   /* Velocidad de la animación al pasar el mouse */
-  border-radius: 28px;         /* Redondeo de esquinas */
-  box-shadow: 0 15px 35px -10px rgba(82, 53, 45, 0.14); /* Sombra suave */
+  height: 400px;
+  /* Degradado suave con #EBC2B9 y crema oliva */
+  background: linear-gradient(135deg, rgba(32, 117, 68, 0.368), rgba(244, 241, 230, 0.75));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(84, 73, 21, 0.16);    /* Borde sutil en #544915 */
+  transition: all 0.4s ease;
+  border-radius: 28px;
+  box-shadow: 0 15px 35px -10px rgba(84, 73, 21, 0.14);
   overflow: hidden;
   position: relative;
 }
 
-/* Cambios en la caja principal al pasar el cursor encima */
 .card:hover {
   border-radius: 24px;
   cursor: pointer;
-  transform: scale(1.03); /* Agranda ligeramente la tarjeta */
-  box-shadow: 0 22px 45px -12px rgba(82, 53, 45, 0.22); /* Sombra más marcada */
-  background: var(--surface, #f7cac9); /* Fondo sólido para leer bien el contenido */
+  transform: scale(1.03);
+  box-shadow: 0 22px 45px -12px rgba(84, 73, 21, 0.22);
+  background: var(--paper);
 }
 
-/* Portada de la tarjeta (ícono + título que se ven primero) */
 .first-content {
   height: 100%;
   width: 100%;
   transition: all 0.4s ease;
   display: flex;
   flex-direction: column;
-  justify-content: center; /* Centra verticalmente */
-  align-items: center;     /* Centra horizontalmente */
+  justify-content: center;
+  align-items: center;
   text-align: center;
   padding: 2rem;
   opacity: 1;
   overflow: hidden;
 }
 
-/* Esconde la portada al pasar el cursor */
 .card:hover .first-content {
   height: 0px;
   padding: 0;
   opacity: 0;
 }
 
-/* Contenido interno (fechas, detalles) oculto por defecto */
 .second-content {
   height: 0%;
   width: 100%;
@@ -104,15 +114,14 @@ html {
   padding: 0 1.75rem;
   border-radius: 24px;
   transition: all 0.4s ease;
-  transform: rotate(90deg) scale(-1); /* Posición girada antes de aparecer */
+  transform: rotate(90deg) scale(-1);
   overflow: hidden;
 }
 
-/* Muestra y endereza el contenido interno al pasar el cursor */
 .card:hover .second-content {
   opacity: 1;
   height: 100%;
   padding: 1.75rem;
-  transform: rotate(0deg) scale(1); /* Vuelve a su orientación normal */
-  overflow-y: auto; /* Permite hacer scroll interno si hay mucho texto */
+  transform: rotate(0deg) scale(1);
+  overflow-y: auto;
 }

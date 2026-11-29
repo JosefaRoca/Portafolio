@@ -20,8 +20,8 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--surface)] selection:bg-[var(--accent)] selection:text-[var(--ink)]">
-      {/* Animación de estrellas fija en toda la página */}
+    /* Fondo degradado con tu paleta (#544915 y #EBC2B9) */
+<div className="fondo-paleta relative min-h-screen selection:bg-[var(--pink,#ebc2b9)] selection:text-[var(--coffee,#544915)]">      {/* Animación de estrellas fija en toda la página */}
       <StarBackground />
 
       {/* El Navbar aparece solo al hacer clic en 'portafolio' */}
