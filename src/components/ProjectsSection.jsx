@@ -30,7 +30,7 @@ const projectsData = [
 
 export default function ProjectsSection() {
   return (
-    <section id="proyectos" className="max-w-6xl mx-auto px-6 py-24">
+    <section id="proyectos" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--mint-soft)]/60 via-transparent to-[var(--pink-soft)]/60 px-6 py-24">
       <div className="mb-12">
         <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
         </span>
@@ -47,13 +47,13 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="group bg-[var(--paper)] border border-[var(--coffee)]/10 rounded-[28px] p-6 shadow-sm hover:shadow-[0_20px_40px_rgba(200,230,201,0.35)] transition-all flex flex-col justify-between"
+            className="group flex flex-col justify-between rounded-[28px] border border-[var(--mint)]/35 bg-white/80 p-6 shadow-sm transition-all hover:border-[var(--pink)] hover:shadow-[0_20px_40px_rgba(177,212,208,0.55)]"
           >
             <div>
               <div
                 className={`h-44 rounded-[20px] bg-gradient-to-br ${project.accent} p-6 flex items-between justify-between mb-6 overflow-hidden relative`}
               >
-                <span className="text-xs font-mono px-3 py-1 rounded-full bg-[rgba(250,250,250,0.7)] text-[var(--ink)] self-start">
+                <span className="self-start rounded-full bg-white/75 px-3 py-1 font-mono text-xs text-[var(--ink)]">
                   {project.category}
                 </span>
                 <span className="font-black text-6xl tracking-tighter text-[var(--ink)]/80 opacity-90 self-end group-hover:scale-110 transition-transform duration-300">
@@ -69,12 +69,12 @@ export default function ProjectsSection() {
               </p>
             </div>
 
-            <div className="mt-6 pt-5 border-t border-[var(--coffee)]/10 flex items-center justify-between gap-4">
+            <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--mint)]/30 pt-5">
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-xs font-mono bg-[var(--mint-soft)] text-[var(--coffee)] px-2.5 py-1 rounded-full"
+                    className="rounded-full border border-[var(--mint)]/40 bg-[var(--mint)]/35 px-2.5 py-1 font-mono text-xs text-[var(--ink)]"
                   >
                     {tech}
                   </span>
@@ -87,7 +87,7 @@ export default function ProjectsSection() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Código de ${project.title}`}
-                  className="w-9 h-9 rounded-full bg-[var(--pink-soft)] hover:bg-[var(--pink)] text-[var(--ink)] flex items-center justify-center transition-colors"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--pink)]/55 text-[var(--ink)] transition-colors hover:bg-[var(--pink)]"
                 >
                   <GithubIcon className="w-4 h-4" />
                 </a>
@@ -97,7 +97,7 @@ export default function ProjectsSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Código backend de ${project.title}`}
-                    className="w-9 h-9 rounded-full bg-[var(--coffee-soft)] hover:bg-[var(--coffee-deep)] text-[var(--ink)] flex items-center justify-center transition-colors"
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--mint)]/45 text-[var(--ink)] transition-colors hover:bg-[var(--mint)]"
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>
@@ -106,7 +106,7 @@ export default function ProjectsSection() {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 bg-[var(--ink)] hover:bg-[var(--coffee)] text-[var(--paper)] text-xs font-medium px-3.5 py-2 rounded-full transition-colors active:scale-95"
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[var(--mint)] to-[var(--pink)] px-3.5 py-2 text-xs font-medium text-[var(--ink)] transition-colors active:scale-95 hover:opacity-90"
                 >
                   Demo <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>

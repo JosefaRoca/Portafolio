@@ -42,7 +42,7 @@ const achievementsData = [
 
 export default function CredentialsSection() {
   return (
-    <div className="max-w-6xl mx-auto px-6 py-16 space-y-24">
+    <div className="mx-auto max-w-6xl space-y-24 rounded-[40px] bg-gradient-to-b from-[var(--pink-soft)]/50 to-[var(--mint-soft)]/50 px-6 py-16">
       {/* BLOQUE: ESTUDIOS + CERTIFICACIONES */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* ESTUDIOS (5 columnas) */}
@@ -51,7 +51,7 @@ export default function CredentialsSection() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          className="lg:col-span-5 bg-[var(--paper)] border border-[var(--coffee)]/10 rounded-[28px] p-7 shadow-sm"
+          className="rounded-[28px] border border-[var(--mint)]/40 bg-[var(--mint-soft)]/70 p-7 shadow-sm lg:col-span-5"
         >
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-2xl bg-[var(--mint)] text-[var(--ink)] flex items-center justify-center">
@@ -66,10 +66,10 @@ export default function CredentialsSection() {
             </div>
           </div>
 
-          <div className="relative border-l-2 border-[var(--mint)] ml-3 pl-6 space-y-8">
+          <div className="relative ml-3 space-y-8 border-l-2 border-[var(--mint-deep)] pl-6">
             {studiesData.map((item, idx) => (
               <div key={idx} className="relative">
-                <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[var(--coffee)] ring-4 ring-[var(--paper)]" />
+                <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full bg-[var(--mint-deep)] ring-4 ring-[var(--mint-soft)]" />
                 <span className="text-xs font-mono text-[var(--coffee)]">
                   {item.period}
                 </span>
@@ -94,7 +94,7 @@ export default function CredentialsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ delay: 0.1 }}
-          className="lg:col-span-7 bg-[var(--paper)] border border-[var(--coffee)]/10 rounded-[28px] p-7 shadow-sm flex flex-col justify-between"
+          className="flex flex-col justify-between rounded-[28px] border border-[var(--pink)]/40 bg-[var(--pink-soft)]/70 p-7 shadow-sm lg:col-span-7"
         >
           <div>
             <div className="flex items-center gap-3 mb-6">
@@ -115,7 +115,7 @@ export default function CredentialsSection() {
               {certificationsData.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--pink-soft)] border border-[var(--pink)]/40"
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-[var(--pink)]/50 bg-white/80 p-4"
                 >
                   <div>
                     <h3 className="font-bold text-sm sm:text-base text-[var(--ink)]">
@@ -141,7 +141,7 @@ export default function CredentialsSection() {
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        className="bg-gradient-to-br from-[var(--pink-soft)] to-[var(--mint-soft)] text-[var(--ink)] rounded-[32px] p-8 sm:p-10 shadow-[0_25px_60px_rgba(111,78,55,0.12)] border border-[var(--pink)]/40"
+        className="rounded-[32px] border border-[var(--pink)]/50 bg-gradient-to-br from-[var(--pink)]/70 via-white/70 to-[var(--mint)]/70 p-8 text-[var(--ink)] shadow-[0_25px_60px_rgba(177,212,208,0.35)] sm:p-10"
       >
         <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
           <div className="flex items-center gap-3">
@@ -163,9 +163,9 @@ export default function CredentialsSection() {
           {achievementsData.map((ach, idx) => (
             <div
               key={idx}
-              className="bg-[rgba(250,250,250,0.7)] border border-[var(--coffee)]/10 rounded-2xl p-6 hover:bg-[var(--paper)] transition-colors"
+              className="rounded-2xl border border-[var(--mint)]/35 bg-white/80 p-6 transition-colors hover:bg-[var(--mint-soft)]"
             >
-              <span className="inline-block font-black text-3xl sm:text-4xl tracking-tighter bg-gradient-to-r from-[var(--coffee)] to-[var(--mint-deep)] bg-clip-text text-transparent">
+              <span className="inline-block bg-gradient-to-r from-[var(--mint-deep)] to-[var(--pink-deep)] bg-clip-text font-black text-3xl tracking-tighter text-transparent sm:text-4xl">
                 {ach.metric}
               </span>
               <h3 className="text-base font-bold text-[var(--ink)] mt-3">

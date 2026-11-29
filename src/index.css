@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #fafafa;
-  --ink: #0f0f0f;
-  --mint: #c8e6c9;
-  --mint-soft: #eaf7ec;
-  --mint-deep: #a9d3ad;
-  --pink: #f4a6c1;
-  --pink-soft: #fdeaf1;
-  --pink-deep: #ec8eae;
+  --paper: #fbf9fa;
+  --ink: #1f1f1f;
+  --mint: #b1d4d0;
+  --mint-soft: #e6f2f0;
+  --mint-deep: #7fb2ad;
+  --pink: #f4c9d6;
+  --pink-soft: #fce9ef;
+  --pink-deep: #e3a2b8;
   --coffee: #6f4e37;
   --coffee-soft: #f2e7de;
   --coffee-deep: #b08c70;

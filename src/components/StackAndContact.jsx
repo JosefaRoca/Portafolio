@@ -22,9 +22,15 @@ const stackGroups = [
 ];
 
 const chipTones = {
-  mint: "bg-[var(--mint-soft)] text-[var(--coffee)]",
-  pink: "bg-[var(--pink-soft)] text-[var(--coffee)]",
-  coffee: "bg-[var(--coffee-soft)] text-[var(--coffee)]",
+  mint: "border border-[var(--mint)]/40 bg-[var(--mint)]/35 text-[var(--ink)]",
+  pink: "border border-[var(--pink)]/45 bg-[var(--pink)]/40 text-[var(--ink)]",
+  coffee: "border border-[var(--coffee)]/20 bg-[var(--coffee-soft)] text-[var(--coffee)]",
+};
+
+const cardTones = {
+  mint: "border-[var(--mint)]/40",
+  pink: "border-[var(--pink)]/45",
+  coffee: "border-[var(--coffee)]/20",
 };
 
 export default function StackAndContact() {
@@ -67,7 +73,7 @@ export default function StackAndContact() {
   return (
     <>
       {/* STACK TECNOLÓGICO */}
-      <section id="stack" className="max-w-6xl mx-auto px-6 py-16">
+      <section id="stack" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--mint-soft)]/55 to-[var(--pink-soft)]/55 px-6 py-16">
         <div className="mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
           </span>
@@ -80,7 +86,7 @@ export default function StackAndContact() {
           {stackGroups.map((group) => (
             <div
               key={group.category}
-              className="bg-[var(--paper)] border border-[var(--coffee)]/10 rounded-[26px] p-6 shadow-sm"
+              className={`rounded-[26px] border bg-white/80 p-6 shadow-sm ${cardTones[group.tone]}`}
             >
               <h3 className="text-sm font-mono uppercase tracking-wider text-[var(--coffee)] mb-4">
                 {group.category}
@@ -106,7 +112,7 @@ export default function StackAndContact() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-[var(--paper)] border border-[var(--coffee)]/10 rounded-[32px] p-8 sm:p-12 shadow-sm text-center"
+          className="rounded-[32px] border border-[var(--pink)]/35 bg-gradient-to-br from-[var(--mint-soft)] via-white to-[var(--pink-soft)] p-8 text-center shadow-sm sm:p-12"
         >
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
           </span>
@@ -123,7 +129,7 @@ export default function StackAndContact() {
               type="button"
               onClick={handleCopyEmail}
               aria-live="polite"
-              className="inline-flex items-center gap-2 bg-[var(--mint-soft)] hover:bg-[var(--mint)] text-[var(--ink)] text-sm font-medium px-5 py-3 rounded-full transition-colors cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--mint)]/45 bg-[var(--mint)]/50 px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--mint)]"
             >
               {copyState === "copied" ? (
                 <>
@@ -144,12 +150,12 @@ export default function StackAndContact() {
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-4 mt-8 pt-8 border-t border-[var(--coffee)]/10 text-sm text-[var(--ink)]/55">
+          <div className="mt-8 flex items-center justify-center gap-4 border-t border-[var(--pink)]/30 pt-8 text-sm text-[var(--ink)]/55">
             <a
               href="https://github.com/JosefaRoca/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--coffee)] transition-colors"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--mint-deep)]"
             >
               <GithubIcon className="w-4 h-4" /> GitHub
             </a>
@@ -158,7 +164,7 @@ export default function StackAndContact() {
               href="https://www.linkedin.com/in/josefa-paz-roca-liberon-396a2733a/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 hover:text-[var(--coffee)] transition-colors"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--mint-deep)]"
             >
               <LinkedinIcon className="w-4 h-4" /> LinkedIn
             </a>
