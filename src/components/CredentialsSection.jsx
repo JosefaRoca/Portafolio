@@ -131,7 +131,7 @@ export default function CredentialsSection() {
               </div>
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--coffee)]">
-                  04 / Hitos
+                  03 / Hitos
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink)]">
                   Logros y reconocimientos
