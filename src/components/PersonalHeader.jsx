@@ -47,7 +47,11 @@ export default function PersonalHeader() {
           </div>
 
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
-            Hola, soy Josefa
+            <span className="type">Hola, soy Josefa Roca Liberon !</span>
+            <link
+  href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+  rel="stylesheet"
+/>
           </h2>
 
           <p className="mt-1 text-sm font-medium text-[var(--ink)]/55 sm:text-base">

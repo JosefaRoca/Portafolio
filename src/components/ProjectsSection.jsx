@@ -21,10 +21,10 @@ const projectsData = [
     description:
       "Mini proyecto personal creado para aprender y demostrar el uso de React en una aplicación web real, simple y desplegada.La página funciona como una wishlist para cumpleaños y Navidad, donde se pueden explorar ideas de regalos, ver detalles, acceder a enlaces de compra y consultar tallas/gustos.",
     stack: ["TypeScript", "React", "Node.js"],
-    demoUrl: "https://mi-lista-de-deseos-5cnbefqox-acme-0be4.vercel.app/",
+    demoUrl: "https://mi-lista-de-deseos-taupe.vercel.app/",
     repoUrl: "https://github.com/JosefaRoca/MiListaDeDeseos",
     accent: "from-[var(--pink-soft)] via-[var(--pink)] to-[var(--pink-deep)]",
-    badge: "FrontEnd",
+    badge: "Frontend",
   },
 ];
 

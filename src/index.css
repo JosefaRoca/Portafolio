@@ -17,4 +17,29 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+
+}
+
+.type {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  padding-right: 4px;
+  border-right: 2px solid var(--ink, #1f1f1f);
+  font-family: "Playfair Display", serif; /* <-- Aquí va tu nueva fuente */
+  max-width: 0ch;
+  animation:
+    typing 5s steps(20, end) forwards,
+    blink 0.85s step-end infinite;
+    
+}
+
+@keyframes typing {
+  from {
+    max-width: 0ch;
+  }
+  to {
+    max-width: 35ch; /* Súbelo si tu texto es más largo */
+  }
 }
