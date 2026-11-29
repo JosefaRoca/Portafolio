@@ -14,7 +14,7 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-[var(--mint)]/45 bg-white/85 px-5 py-2.5 shadow-[0_12px_32px_-12px_rgba(127,178,173,0.45)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-[var(--accent)]/45 bg-[var(--surface)]/85 px-5 py-2.5 shadow-[0_12px_32px_-12px_rgba(82,53,45,0.45)] backdrop-blur-md">
         <a
           href="#"
           style={{ fontFamily: "'Pinyon Script', cursive" }}
@@ -28,7 +28,7 @@ export default function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[var(--ink)]/70 transition-colors hover:bg-gradient-to-r hover:from-[var(--mint)]/45 hover:to-[var(--pink)]/45 hover:text-[var(--ink)]"
+              className="rounded-full px-3.5 py-1.5 text-sm font-medium text-[var(--ink)]/70 transition-colors hover:bg-gradient-to-r hover:from-[var(--accent)]/45 hover:to-[var(--surface)]/70 hover:text-[var(--ink)]"
             >
               {link.label}
             </a>
@@ -41,14 +41,14 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
-            className="hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--mint)]/40 bg-white/90 text-[var(--ink)]/75 transition-colors hover:border-[var(--mint)] hover:bg-[var(--mint)]/40 hover:text-[var(--ink)] sm:inline-flex"
+            className="hidden h-9 w-9 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/90 text-[var(--ink)]/75 transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)]/40 hover:text-[var(--ink)] sm:inline-flex"
           >
             <GithubIcon className="h-4 w-4" />
           </a>
 
           <a
             href="#contacto"
-            className="rounded-full bg-gradient-to-r from-[var(--mint)] to-[var(--pink)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-transform hover:opacity-90 active:scale-95 sm:text-sm"
+            className="rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-transform hover:opacity-90 active:scale-95 sm:text-sm"
           >
             Contactar
           </a>
@@ -58,7 +58,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={menuOpen}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--mint)]/40 bg-white text-[var(--ink)] md:hidden"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--surface)] text-[var(--ink)] md:hidden"
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -73,7 +73,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-[var(--pink)]/35 bg-[var(--paper)]/95 p-4 shadow-xl backdrop-blur-md md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-3xl border border-[var(--accent)]/35 bg-[var(--surface)]/95 p-4 shadow-[0_20px_45px_-15px_rgba(82,53,45,0.35)] backdrop-blur-md md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {navLinks.map((link) => (
@@ -81,7 +81,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-2xl px-4 py-2.5 text-sm font-medium text-[var(--ink)]/80 transition-colors hover:bg-[var(--pink)]/40 hover:text-[var(--ink)]"
+                    className="block rounded-2xl px-4 py-2.5 text-sm font-medium text-[var(--ink)]/80 transition-colors hover:bg-[var(--accent)]/40 hover:text-[var(--ink)]"
                   >
                     {link.label}
                   </a>

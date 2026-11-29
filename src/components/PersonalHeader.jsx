@@ -6,16 +6,16 @@ export default function PersonalHeader() {
   return (
     <header
       id="sobre-mi"
-      className="relative overflow-hidden bg-gradient-to-br from-[var(--mint-soft)] via-[var(--paper)] to-[var(--pink-soft)] px-6 py-24 sm:px-10 sm:py-28"
+      className="relative overflow-hidden bg-gradient-to-br from-[var(--accent)]/35 via-[var(--surface)] to-[var(--accent)]/30 px-6 py-24 sm:px-10 sm:py-28"
     >
       {/* Acentos de color sutiles que conectan con la portada */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-[var(--pink)]/55 blur-[100px]"
+        className="pointer-events-none absolute right-0 top-0 h-72 w-72 rounded-full bg-[var(--accent)]/55 blur-[100px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[var(--mint)]/55 blur-[100px]"
+        className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-[var(--accent)]/55 blur-[100px]"
       />
 
       <motion.div
@@ -23,11 +23,11 @@ export default function PersonalHeader() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto grid max-w-5xl items-center gap-10 rounded-3xl border border-[var(--mint)]/30 bg-white/85 p-8 shadow-[0_20px_60px_-20px_rgba(127,178,173,0.35)] backdrop-blur-md sm:p-12 md:grid-cols-[200px_1fr]"
+        className="relative z-10 mx-auto grid max-w-5xl items-center gap-10 rounded-3xl border border-[var(--accent)]/30 bg-[var(--surface)]/85 p-8 shadow-[0_20px_60px_-20px_rgba(82,53,45,0.35)] backdrop-blur-md sm:p-12 md:grid-cols-[200px_1fr]"
       >
         {/* Espacio para tu foto (puedes reemplazar el div por una etiqueta <img>) */}
-        <div className="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--mint)] via-[var(--paper)] to-[var(--pink)] p-1 shadow-inner sm:h-48 sm:w-48">
-          <div className="flex h-full w-full items-center justify-center rounded-[20px] bg-white/80 text-center">
+        <div className="mx-auto flex h-44 w-44 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--accent)] via-[var(--surface)] to-[var(--accent)] p-1 shadow-inner sm:h-48 sm:w-48">
+          <div className="flex h-full w-full items-center justify-center rounded-[20px] bg-[var(--surface)]/80 text-center">
             {/* Si tienes foto, borra este span y usa:
                 <img src="/tu-foto.jpg" alt="Josefa" className="h-full w-full object-cover rounded-[20px]" /> */}
             <span
@@ -41,17 +41,17 @@ export default function PersonalHeader() {
 
         {/* Tu información personal */}
         <div className="text-center md:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--mint)] bg-[var(--mint)]/30 px-3.5 py-1 text-xs font-medium text-[var(--ink)]/80">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)]/20 px-3.5 py-1 text-xs font-medium text-[var(--ink)]/80">
+            <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
             Disponible para proyectos y oportunidades
           </div>
 
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-[var(--ink)] sm:text-4xl">
             <span className="type">Hola, soy Josefa Roca Liberon !</span>
             <link
-  href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
-  rel="stylesheet"
-/>
+              href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+                rel="stylesheet"
+            />
           </h2>
 
           <p className="mt-1 text-sm font-medium text-[var(--ink)]/55 sm:text-base">
@@ -66,14 +66,14 @@ export default function PersonalHeader() {
 
           {/* Datos rápidos + enlaces */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--mint)]/20 px-3.5 py-2 text-xs font-medium text-[var(--ink)]/70">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)]/20 px-3.5 py-2 text-xs font-medium text-[var(--ink)]/70">
               <MapPin className="h-3.5 w-3.5" />
               Chile
             </span>
 
             <a
               href="mailto:tu-correo@ejemplo.com"
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--mint)] to-[var(--pink)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition hover:opacity-90"
             >
               <Mail className="h-3.5 w-3.5" />
               Contáctame
@@ -85,7 +85,7 @@ export default function PersonalHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--mint)]/35 bg-white text-[var(--ink)]/75 transition hover:border-[var(--mint)] hover:bg-[var(--mint)]/35 hover:text-[var(--ink)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--accent)]/35 bg-[var(--surface)] text-[var(--ink)]/75 transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/35 hover:text-[var(--ink)]"
             >
               <GithubIcon className="h-4 w-4" />
             </a>
@@ -95,7 +95,7 @@ export default function PersonalHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--pink)]/35 bg-white text-[var(--ink)]/75 transition hover:border-[var(--pink)] hover:bg-[var(--pink)]/40 hover:text-[var(--ink)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--accent)]/35 bg-[var(--surface)] text-[var(--ink)]/75 transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/40 hover:text-[var(--ink)]"
             >
               <LinkedinIcon className="h-4 w-4" />
             </a>

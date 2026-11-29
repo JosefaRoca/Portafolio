@@ -54,7 +54,7 @@ export default function CredentialsSection() {
           className="card lg:col-span-5 scroll-mt-28"
         >
           <div className="first-content">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--mint)] text-[var(--ink)] flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center mb-4">
               <GraduationCap className="w-7 h-7" />
             </div>
             <h2 className="text-3xl font-black tracking-tight text-[var(--ink)]">
@@ -64,7 +64,7 @@ export default function CredentialsSection() {
 
           <div className="second-content">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[var(--mint)] text-[var(--ink)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center shrink-0">
                 <GraduationCap className="w-5 h-5" />
               </div>
               <h2 className="text-2xl font-black tracking-tight text-[var(--ink)]">
@@ -72,11 +72,11 @@ export default function CredentialsSection() {
               </h2>
             </div>
 
-            <div className="relative border-l-2 border-[var(--mint)] ml-3 pl-6 space-y-6">
+            <div className="relative border-l-2 border-[var(--accent)] ml-3 pl-6 space-y-6">
               {studiesData.map((item, idx) => (
                 <div key={idx} className="relative">
-                  <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[var(--coffee)] ring-4 ring-[var(--paper)]" />
-                  <span className="text-xs font-mono text-[var(--coffee)]">
+                  <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[var(--ink)] ring-4 ring-[var(--surface)]" />
+                  <span className="text-xs font-mono text-[var(--ink)]">
                     {item.period}
                   </span>
                   <h3 className="text-base font-bold text-[var(--ink)] mt-0.5">
@@ -106,7 +106,7 @@ export default function CredentialsSection() {
           className="card lg:col-span-7 scroll-mt-28"
         >
           <div className="first-content">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--pink)] text-[var(--ink)] flex items-center justify-center mb-4">
+            <div className="w-14 h-14 rounded-2xl bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center mb-4">
               <Award className="w-7 h-7" />
             </div>
             <h2 className="text-3xl font-black tracking-tight text-[var(--ink)]">
@@ -116,7 +116,7 @@ export default function CredentialsSection() {
 
           <div className="second-content">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-2xl bg-[var(--pink)] text-[var(--ink)] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center shrink-0">
                 <Award className="w-5 h-5" />
               </div>
               <h2 className="text-2xl font-black tracking-tight text-[var(--ink)]">
@@ -128,17 +128,17 @@ export default function CredentialsSection() {
               {certificationsData.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--pink-soft)] border border-[var(--pink)]/40"
+                  className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/40"
                 >
                   <div>
                     <h3 className="font-bold text-sm sm:text-base text-[var(--ink)]">
                       {cert.title}
                     </h3>
-                    <p className="text-xs text-[var(--coffee)] mt-0.5">
+                    <p className="text-xs text-[var(--ink)] mt-0.5">
                       {cert.year}
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--coffee)] shrink-0">
+                  <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--ink)] shrink-0">
                     Certificación
                   </span>
                 </div>
@@ -154,15 +154,15 @@ export default function CredentialsSection() {
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        className="bg-gradient-to-br from-[var(--pink-soft)] to-[var(--mint-soft)] text-[var(--ink)] rounded-[32px] p-8 sm:p-10 shadow-[0_25px_60px_rgba(111,78,55,0.12)] border border-[var(--pink)]/40"
+        className="bg-gradient-to-br from-[var(--surface)] to-[var(--accent)]/30 text-[var(--ink)] rounded-[32px] p-8 sm:p-10 shadow-[0_25px_60px_rgba(82,53,45,0.12)] border border-[var(--accent)]/40"
       >
         <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-[var(--coffee)] text-[var(--paper)] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--ink)] text-[var(--surface)] flex items-center justify-center">
               <Trophy className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--coffee)]">
+              <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--ink)]">
               </span>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--ink)]">
                 Logros y reconocimientos
@@ -175,9 +175,9 @@ export default function CredentialsSection() {
           {achievementsData.map((ach, idx) => (
             <div
               key={idx}
-              className="bg-[rgba(250,250,250,0.7)] border border-[var(--coffee)]/10 rounded-2xl p-6 hover:bg-[var(--paper)] transition-colors"
+              className="bg-[var(--surface)]/70 border border-[var(--ink)]/10 rounded-2xl p-6 hover:bg-[var(--surface)] transition-colors"
             >
-              <span className="inline-block font-black text-3xl sm:text-4xl tracking-tighter bg-gradient-to-r from-[var(--coffee)] to-[var(--mint-deep)] bg-clip-text text-transparent">
+              <span className="inline-block font-black text-3xl sm:text-4xl tracking-tighter text-[var(--ink)]">
                 {ach.metric}
               </span>
               <h3 className="text-base font-bold text-[var(--ink)] mt-3">

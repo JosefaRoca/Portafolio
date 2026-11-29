@@ -57,15 +57,15 @@ const stackGroups = [
 ];
 
 const chipTones = {
-  mint: "border-[var(--mint)]/40 bg-white/80 hover:border-[var(--mint-deep)] hover:bg-[var(--mint)]/30 hover:shadow-[0_14px_28px_-10px_rgba(127,178,173,0.8)]",
-  pink: "border-[var(--pink)]/45 bg-white/80 hover:border-[var(--pink-deep)] hover:bg-[var(--pink)]/35 hover:shadow-[0_14px_28px_-10px_rgba(227,162,184,0.8)]",
-  coffee: "border-[var(--coffee)]/20 bg-white/80 hover:border-[var(--coffee)]/60 hover:bg-[var(--coffee-soft)] hover:shadow-[0_14px_28px_-10px_rgba(176,140,112,0.7)]",
+  mint: "border-[var(--accent)]/40 bg-[var(--surface)]/80 hover:border-[var(--accent)] hover:bg-[var(--accent)]/30 hover:shadow-[0_14px_28px_-10px_rgba(138,154,91,0.8)]",
+  pink: "border-[var(--accent)]/45 bg-[var(--surface)]/80 hover:border-[var(--accent)] hover:bg-[var(--accent)]/35 hover:shadow-[0_14px_28px_-10px_rgba(138,154,91,0.8)]",
+  coffee: "border-[var(--ink)]/20 bg-[var(--surface)]/80 hover:border-[var(--ink)]/60 hover:bg-[var(--accent)]/25 hover:shadow-[0_14px_28px_-10px_rgba(82,53,45,0.7)]",
 };
 
 const cardTones = {
-  mint: "border-[var(--mint)]/40",
-  pink: "border-[var(--pink)]/45",
-  coffee: "border-[var(--coffee)]/20",
+  mint: "border-[var(--accent)]/40",
+  pink: "border-[var(--accent)]/45",
+  coffee: "border-[var(--ink)]/20",
 };
 
 export default function StackAndContact() {
@@ -108,9 +108,9 @@ export default function StackAndContact() {
   return (
     <>
       {/* TECNOLOGÍA */}
-      <section id="stack" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--mint-soft)]/55 to-[var(--pink-soft)]/55 px-6 py-16">
+      <section id="stack" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--accent)]/30 to-[var(--accent)]/25 px-6 py-16">
         <div className="mb-10">
-          <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
+          <span className="text-xs font-mono uppercase tracking-widest text-[var(--ink)]">
           </span>
           <h2 className="text-3xl font-black tracking-tight text-[var(--ink)] mt-1">
             Tecnologías
@@ -121,9 +121,9 @@ export default function StackAndContact() {
           {stackGroups.map((group) => (
             <div
               key={group.category}
-              className={`rounded-[26px] border bg-white/80 p-6 shadow-sm ${cardTones[group.tone]}`}
+              className={`rounded-[26px] border bg-[var(--surface)]/80 p-6 shadow-[0_2px_10px_rgba(82,53,45,0.12)] ${cardTones[group.tone]}`}
             >
-              <h3 className="text-sm font-mono uppercase tracking-wider text-[var(--coffee)] mb-4">
+              <h3 className="text-sm font-mono uppercase tracking-wider text-[var(--ink)] mb-4">
                 {group.category}
               </h3>
               <div className="flex flex-wrap gap-3">
@@ -136,12 +136,12 @@ export default function StackAndContact() {
                     whileHover={{ y: -6, scale: 1.12, rotate: -6 }}
                     whileFocus={{ y: -6, scale: 1.12, rotate: -6 }}
                     transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className={`group relative flex h-14 w-14 cursor-default items-center justify-center rounded-2xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--coffee)]/40 ${chipTones[group.tone]}`}
+                    className={`group relative flex h-14 w-14 cursor-default items-center justify-center rounded-2xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/40 ${chipTones[group.tone]}`}
                   >
                     <Icon color={color} className="h-7 w-7" aria-hidden="true" />
                     <span
                       role="tooltip"
-                      className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--ink)] px-2.5 py-1 text-[11px] font-medium text-[var(--paper)] opacity-0 shadow-lg transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                      className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--ink)] px-2.5 py-1 text-[11px] font-medium text-[var(--surface)] opacity-0 shadow-[0_10px_25px_-8px_rgba(82,53,45,0.4)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                     >
                       {name}
                     </span>
@@ -159,9 +159,9 @@ export default function StackAndContact() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-[32px] border border-[var(--pink)]/35 bg-gradient-to-br from-[var(--mint-soft)] via-white to-[var(--pink-soft)] p-8 text-center shadow-sm sm:p-12"
+          className="rounded-[32px] border border-[var(--accent)]/35 bg-gradient-to-br from-[var(--accent)]/25 via-[var(--surface)] to-[var(--accent)]/25 p-8 text-center shadow-[0_2px_10px_rgba(82,53,45,0.12)] sm:p-12"
         >
-          <span className="text-xs font-mono uppercase tracking-widest text-[var(--coffee)]">
+          <span className="text-xs font-mono uppercase tracking-widest text-[var(--ink)]">
           </span>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)] mt-2">
             Construyamos algo juntos.
@@ -176,11 +176,11 @@ export default function StackAndContact() {
               type="button"
               onClick={handleCopyEmail}
               aria-live="polite"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--mint)]/45 bg-[var(--mint)]/50 px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--mint)]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--accent)]/45 bg-[var(--accent)]/50 px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent)]"
             >
               {copyState === "copied" ? (
                 <>
-                  <Check className="w-4 h-4 text-[var(--coffee)]" />
+                  <Check className="w-4 h-4 text-[var(--ink)]" />
                   ¡Correo copiado!
                 </>
               ) : copyState === "error" ? (
@@ -197,12 +197,12 @@ export default function StackAndContact() {
             </button>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-4 border-t border-[var(--pink)]/30 pt-8 text-sm text-[var(--ink)]/55">
+          <div className="mt-8 flex items-center justify-center gap-4 border-t border-[var(--accent)]/30 pt-8 text-sm text-[var(--ink)]/55">
             <a
               href="https://github.com/JosefaRoca/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--mint-deep)]"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
             >
               <GithubIcon className="w-4 h-4" /> GitHub
             </a>
@@ -211,7 +211,7 @@ export default function StackAndContact() {
               href="https://www.linkedin.com/in/josefa-paz-roca-liberon-396a2733a/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--mint-deep)]"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
             >
               <LinkedinIcon className="w-4 h-4" /> LinkedIn
             </a>

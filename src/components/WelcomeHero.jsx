@@ -11,7 +11,7 @@ const sparkles = [
 
 export default function WelcomeHero({ isEntered, onEnter }) {
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--mint)]/70 via-[var(--paper)] to-[var(--pink)]/75 px-6 text-center">
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--accent)]/35 via-[var(--surface)] to-[var(--accent)]/30 px-6 text-center">
       {/* Destellos difusos de fondo (efecto aurora / luz suave) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
@@ -21,7 +21,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
             scale: [1, 1.18, 0.95, 1],
           }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -left-24 -top-24 h-[460px] w-[460px] rounded-full bg-[var(--mint)] opacity-80 blur-[110px]"
+          className="absolute -left-24 -top-24 h-[460px] w-[460px] rounded-full bg-[var(--accent)] opacity-60 blur-[110px]"
         />
 
         <motion.div
@@ -31,7 +31,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
             scale: [1, 1.15, 0.92, 1],
           }}
           transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-28 -right-24 h-[500px] w-[500px] rounded-full bg-[var(--pink)] opacity-85 blur-[120px]"
+          className="absolute -bottom-28 -right-24 h-[500px] w-[500px] rounded-full bg-[var(--accent)] opacity-50 blur-[120px]"
         />
 
         {/* Destello central cálido */}
@@ -41,7 +41,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
             scale: [0.95, 1.1, 0.95],
           }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute left-1/2 top-1/2 h-[320px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[var(--mint)]/70 via-white/80 to-[var(--pink)]/70 blur-[90px]"
+          className="absolute left-1/2 top-1/2 h-[320px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[var(--accent)]/70 via-[var(--surface)]/80 to-[var(--accent)]/70 blur-[90px]"
         />
 
         {/* Pequeños destellos centelleantes */}
@@ -65,7 +65,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.95)]"
+            className="absolute text-[var(--surface)] drop-shadow-[0_0_10px_rgba(247,202,201,0.95)]"
           >
             <svg width={sp.size} height={sp.size} viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
@@ -83,7 +83,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
       >
         <h1
           style={{ fontFamily: "'Pinyon Script', cursive" }}
-          className="text-[clamp(3.6rem,9.5vw,8rem)] font-normal leading-[1.15] text-[var(--ink)] drop-shadow-[0_2px_18px_rgba(255,255,255,0.7)]"
+          className="text-[clamp(3.6rem,9.5vw,8rem)] font-normal leading-[1.15] text-[var(--ink)] drop-shadow-[0_2px_18px_rgba(247,202,201,0.7)]"
         >
           Bienvenido a mi{" "}
           <motion.button
@@ -97,7 +97,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
             {/* Halo luminoso suave al pasar el mouse sobre 'portafolio' */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-3 inset-y-2 -z-10 rounded-full bg-white/65 opacity-60 blur-xl transition-opacity duration-300 group-hover:opacity-100"
+              className="pointer-events-none absolute -inset-x-3 inset-y-2 -z-10 rounded-full bg-[var(--surface)]/65 opacity-60 blur-xl transition-opacity duration-300 group-hover:opacity-100"
             />
             <span className="relative">portafolio</span>
 
@@ -107,7 +107,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
               initial={{ scaleX: 0.4, opacity: 0.5 }}
               animate={{ scaleX: isEntered ? 1 : [0.45, 0.95, 0.45], opacity: [0.45, 0.9, 0.45] }}
               transition={{ duration: 3, repeat: isEntered ? 0 : Infinity, ease: "easeInOut" }}
-              className="absolute bottom-2 left-2 right-2 h-[2px] origin-center rounded-full bg-gradient-to-r from-[var(--mint-deep)] via-[var(--ink)]/60 to-[var(--pink-deep)]"
+              className="absolute bottom-2 left-2 right-2 h-[2px] origin-center rounded-full bg-gradient-to-r from-[var(--accent)] via-[var(--ink)]/60 to-[var(--surface)]"
             />
           </motion.button>
         </h1>
