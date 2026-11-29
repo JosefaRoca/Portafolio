@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Navbar from "./components/Navbar";
+import StarBackground from "./components/StarBackground";
 import WelcomeHero from "./components/WelcomeHero";
 import PersonalHeader from "./components/PersonalHeader";
 import ProjectsSection from "./components/ProjectsSection";
@@ -19,7 +20,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[var(--mint-soft)] via-[var(--paper)] to-[var(--pink-soft)] selection:bg-[var(--mint)] selection:text-[var(--ink)]">
+    <div className="relative min-h-screen bg-gradient-to-b from-[var(--mint-soft)] via-[var(--paper)] to-[var(--pink-soft)] selection:bg-[var(--mint)] selection:text-[var(--ink)]">
+      {/* Animación de estrellas fija en toda la página */}
+      <StarBackground />
+
       {/* El Navbar aparece solo al hacer clic en 'portafolio' */}
       <AnimatePresence>
         {isEntered && (
@@ -28,13 +32,14 @@ export default function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -24 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-50"
           >
             <Navbar />
           </motion.div>
         )}
       </AnimatePresence>
 
-      <main>
+      <main className="relative z-10">
         <WelcomeHero isEntered={isEntered} onEnter={handleEnterPortfolio} />
 
         {/* Header personal + todas tus secciones se muestran después del clic */}
