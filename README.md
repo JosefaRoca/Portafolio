@@ -61,7 +61,7 @@ src/
 
 1. Clona este repositorio:
    ```bash
-   git clone [https://github.com/JosefaRoca/TU-REPOSITORIO.git](https://github.com/JosefaRoca/TU-REPOSITORIO.git)
+   git clone [https://github.com/JosefaRoca/TU-REPOSITORIO.git])
    ```
 2. Entra a la carpeta del proyecto:
    ```bash
