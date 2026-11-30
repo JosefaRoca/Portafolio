@@ -84,4 +84,4 @@ src/
 
 ## 📬 Contacto
 
-Desarrollado por **Josefa Roca** — [GitHub](https://github.com/JosefaRoca) | [Portafolio en vivo](https://portafolio-acme-0be4.vercel.app/)
+Desarrollado por **Josefa Roca** — [GitHub](https://github.com/JosefaRoca) | [Portafolio en vivo](https://portafolio-alpha-cyan-49.vercel.app/)
