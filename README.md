@@ -5,7 +5,7 @@ Portafolio web interactivo diseñado y desarrollado para presentar mis proyectos
 [![Ver Demo](https://img.shields.io/badge/Demo_en_vivo-Vercel-544915?style=for-the-badge&logo=vercel&logoColor=EBC2B9)](https://portafolio-acme-0be4.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-JosefaRoca-EBC2B9?style=for-the-badge&logo=github&logoColor=544915)](https://github.com/JosefaRoca)
 
-🔗 **Sitio desplegado:** [https://portafolio-acme-0be4.vercel.app/](https://portafolio-acme-0be4.vercel.app/)
+🔗 **Sitio desplegado:** [https://portafolio-acme-0be4.vercel.app/](https://portafolio-alpha-cyan-49.vercel.app/)
 
 ---
 
