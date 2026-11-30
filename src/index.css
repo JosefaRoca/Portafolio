@@ -29,6 +29,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 6rem;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
 }
 
 /* =========================================
@@ -51,12 +56,21 @@ html {
 
 @keyframes typing {
   0%, 10% { max-width: 0ch; }
-  45%, 75% { max-width: 35ch; }
+  45%, 75% { max-width: 32ch; }
   95%, 100% { max-width: 0ch; }
 }
 
 @keyframes blink {
   50% { border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .type {
+    animation: none;
+    max-width: none;
+    white-space: normal;
+    border-right: 0;
+  }
 }
 
 /* =========================================
@@ -124,4 +138,31 @@ html {
   padding: 1.75rem;
   transform: rotate(0deg) scale(1);
   overflow-y: auto;
+}
+
+@media (hover: none), (max-width: 767px) {
+  .card {
+    height: auto;
+    min-height: 320px;
+  }
+
+  .card:hover {
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(32, 117, 68, 0.368), rgba(244, 241, 230, 0.75));
+    box-shadow: 0 15px 35px -10px rgba(84, 73, 21, 0.14);
+    transform: none;
+  }
+
+  .first-content {
+    display: none;
+  }
+
+  .second-content,
+  .card:hover .second-content {
+    height: auto;
+    padding: 1.5rem;
+    opacity: 1;
+    transform: none;
+    overflow: visible;
+  }
 }

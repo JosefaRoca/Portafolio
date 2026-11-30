@@ -11,7 +11,7 @@ const sparkles = [
 
 export default function WelcomeHero({ isEntered, onEnter }) {
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--accent)]/35 via-[var(--surface)] to-[var(--accent)]/30 px-6 text-center">
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[var(--accent)]/35 via-[var(--surface)] to-[var(--accent)]/30 px-4 text-center sm:px-6">
       {/* Destellos difusos de fondo (efecto aurora / luz suave) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
@@ -83,7 +83,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
       >
         <h1
           style={{ fontFamily: "'Pinyon Script', cursive" }}
-          className="text-[clamp(3.6rem,9.5vw,8rem)] font-normal leading-[1.15] text-[var(--ink)] drop-shadow-[0_2px_18px_rgba(247,202,201,0.7)]"
+          className="break-words text-[clamp(2.6rem,9.5vw,8rem)] font-normal leading-[1.15] text-[var(--ink)] drop-shadow-[0_2px_18px_rgba(247,202,201,0.7)]"
         >
           Bienvenido a mi{" "}
           <motion.button
@@ -117,7 +117,7 @@ export default function WelcomeHero({ isEntered, onEnter }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8, duration: 0.8 }}
-          className="mt-8 flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-[var(--ink)]/55"
+          className="mt-8 flex flex-wrap items-center justify-center gap-2 text-center text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--ink)]/55 sm:text-xs sm:tracking-[0.25em]"
         >
           {!isEntered ? (
             <>

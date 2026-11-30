@@ -42,7 +42,7 @@ const achievementsData = [
 
 export default function CredentialsSection() {
   return (
-    <div className="max-w-6xl mx-auto px-6 py-16 space-y-24">
+    <div className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:space-y-24 sm:px-6 sm:py-16">
       {/* BLOQUE: ESTUDIOS + CERTIFICACIONES CON EFECTO CARD */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* ESTUDIOS (5 columnas) */}
@@ -67,15 +67,15 @@ export default function CredentialsSection() {
               <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center shrink-0">
                 <GraduationCap className="w-5 h-5" />
               </div>
-              <h2 className="text-2xl font-black tracking-tight text-[var(--ink)]">
+              <h2 className="min-w-0 break-words text-xl font-black tracking-tight text-[var(--ink)] sm:text-2xl">
                 Estudios
               </h2>
             </div>
 
-            <div className="relative border-l-2 border-[var(--accent)] ml-3 pl-6 space-y-6">
+            <div className="relative ml-2 space-y-6 border-l-2 border-[var(--accent)] pl-5">
               {studiesData.map((item, idx) => (
                 <div key={idx} className="relative">
-                  <span className="absolute -left-[31px] top-1.5 w-3 h-3 rounded-full bg-[var(--ink)] ring-4 ring-[var(--surface)]" />
+                  <span className="absolute -left-[26px] top-1.5 h-3 w-3 rounded-full bg-[var(--ink)] ring-4 ring-[var(--surface)]" />
                   <span className="text-xs font-mono text-[var(--ink)]">
                     {item.period}
                   </span>
@@ -119,7 +119,7 @@ export default function CredentialsSection() {
               <div className="w-10 h-10 rounded-2xl bg-[var(--accent)] text-[var(--ink)] flex items-center justify-center shrink-0">
                 <Award className="w-5 h-5" />
               </div>
-              <h2 className="text-2xl font-black tracking-tight text-[var(--ink)]">
+              <h2 className="min-w-0 break-words text-xl font-black tracking-tight text-[var(--ink)] sm:text-2xl">
                 Certificaciones
               </h2>
             </div>
@@ -128,17 +128,17 @@ export default function CredentialsSection() {
               {certificationsData.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--surface)] border border-[var(--accent)]/40"
+                  className="flex flex-col items-start gap-3 rounded-2xl border border-[var(--accent)]/40 bg-[var(--surface)] p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div>
-                    <h3 className="font-bold text-sm sm:text-base text-[var(--ink)]">
+                  <div className="min-w-0">
+                    <h3 className="break-words text-sm font-bold text-[var(--ink)] sm:text-base">
                       {cert.title}
                     </h3>
-                    <p className="text-xs text-[var(--ink)] mt-0.5">
+                    <p className="mt-0.5 text-xs text-[var(--ink)]">
                       {cert.year}
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono uppercase tracking-widest text-[var(--ink)] shrink-0">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--ink)] sm:shrink-0 sm:tracking-widest">
                     Certificación
                   </span>
                 </div>
@@ -154,7 +154,7 @@ export default function CredentialsSection() {
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
-        className="bg-gradient-to-br from-[var(--surface)] to-[var(--accent)]/30 text-[var(--ink)] rounded-[32px] p-8 sm:p-10 shadow-[0_25px_60px_rgba(82,53,45,0.12)] border border-[var(--accent)]/40"
+        className="rounded-[24px] border border-[var(--accent)]/40 bg-gradient-to-br from-[var(--surface)] to-[var(--accent)]/30 p-5 text-[var(--ink)] shadow-[0_25px_60px_rgba(82,53,45,0.12)] sm:rounded-[32px] sm:p-10"
       >
         <div className="flex items-center justify-between flex-wrap gap-4 mb-8">
           <div className="flex items-center gap-3">
@@ -177,7 +177,7 @@ export default function CredentialsSection() {
               key={idx}
               className="bg-[var(--surface)]/70 border border-[var(--ink)]/10 rounded-2xl p-6 hover:bg-[var(--surface)] transition-colors"
             >
-              <span className="inline-block font-black text-3xl sm:text-4xl tracking-tighter text-[var(--ink)]">
+              <span className="inline-block max-w-full break-words text-2xl font-black tracking-tighter text-[var(--ink)] sm:text-4xl">
                 {ach.metric}
               </span>
               <h3 className="text-base font-bold text-[var(--ink)] mt-3">

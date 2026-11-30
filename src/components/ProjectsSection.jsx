@@ -30,7 +30,7 @@ const projectsData = [
 
 export default function ProjectsSection() {
   return (
-    <section id="proyectos" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--accent)]/30 via-[var(--surface)] to-[var(--accent)]/25 px-6 py-24">
+    <section id="proyectos" className="mx-auto max-w-6xl rounded-[28px] bg-gradient-to-br from-[var(--accent)]/30 via-[var(--surface)] to-[var(--accent)]/25 px-4 py-14 sm:rounded-[40px] sm:px-6 sm:py-24">
       <div className="mb-12">
         <span className="text-xs font-mono uppercase tracking-widest text-[var(--ink)]">
         </span>
@@ -47,16 +47,16 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="group flex flex-col justify-between rounded-[28px] border border-[var(--accent)]/35 bg-[var(--surface)]/80 p-6 shadow-[0_2px_10px_rgba(82,53,45,0.12)] transition-all hover:border-[var(--accent)] hover:shadow-[0_20px_40px_rgba(138,154,91,0.55)]"
+            className="group flex flex-col justify-between rounded-[24px] border border-[var(--accent)]/35 bg-[var(--surface)]/80 p-5 shadow-[0_2px_10px_rgba(82,53,45,0.12)] transition-all hover:border-[var(--accent)] hover:shadow-[0_20px_40px_rgba(138,154,91,0.55)] sm:rounded-[28px] sm:p-6"
           >
             <div>
               <div
-                className={`h-44 rounded-[20px] bg-gradient-to-br ${project.accent} p-6 flex items-between justify-between mb-6 overflow-hidden relative`}
+                className={`relative mb-6 flex min-h-32 items-start justify-between gap-2 overflow-hidden rounded-[20px] bg-gradient-to-br ${project.accent} p-4 sm:p-6`}
               >
-                <span className="self-start rounded-full bg-[var(--surface)]/75 px-3 py-1 font-mono text-xs text-[var(--ink)]">
+                <span className="shrink-0 self-start rounded-full bg-[var(--surface)]/75 px-3 py-1 font-mono text-[11px] text-[var(--ink)]">
                   {project.category}
                 </span>
-                <span className="font-black text-6xl tracking-tighter text-[var(--ink)]/80 opacity-90 self-end group-hover:scale-110 transition-transform duration-300">
+                <span className="min-w-0 self-end break-words text-right font-black text-2xl leading-tight tracking-tighter text-[var(--ink)]/80 opacity-90 transition-transform duration-300 group-hover:scale-110 sm:text-4xl lg:text-6xl">
                   {project.badge}
                 </span>
               </div>
@@ -69,7 +69,7 @@ export default function ProjectsSection() {
               </p>
             </div>
 
-            <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--accent)]/30 pt-5">
+            <div className="mt-6 flex flex-col items-stretch gap-4 border-t border-[var(--accent)]/30 pt-5 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex flex-wrap gap-1.5">
                 {project.stack.map((tech) => (
                   <span
@@ -81,13 +81,13 @@ export default function ProjectsSection() {
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Código de ${project.title}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--accent)]/55 text-[var(--ink)] transition-colors hover:bg-[var(--accent)]"
+                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--accent)]/55 text-[var(--ink)] transition-colors hover:bg-[var(--accent)] active:scale-95 sm:h-9 sm:w-9"
                 >
                   <GithubIcon className="w-4 h-4" />
                 </a>
@@ -97,7 +97,7 @@ export default function ProjectsSection() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`Código backend de ${project.title}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/70 text-[var(--ink)] transition-colors hover:bg-[var(--accent)]/45"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--surface)]/70 text-[var(--ink)] transition-colors hover:bg-[var(--accent)]/45 active:scale-95 sm:h-9 sm:w-9"
                   >
                     <GithubIcon className="w-4 h-4" />
                   </a>
@@ -106,7 +106,7 @@ export default function ProjectsSection() {
                   href={project.demoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--surface)] px-3.5 py-2 text-xs font-medium text-[var(--ink)] transition-colors active:scale-95 hover:opacity-90"
+                  className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--surface)] px-4 py-3 text-xs font-medium text-[var(--ink)] transition-colors active:scale-95 hover:opacity-90 sm:px-3.5 sm:py-2"
                 >
                   Demo <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>

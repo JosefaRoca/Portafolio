@@ -30,11 +30,11 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-[var(--accent)]/45 bg-[var(--surface)]/85 px-5 py-2.5 shadow-[0_12px_32px_-12px_rgba(82,53,45,0.45)] backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-[var(--accent)]/45 bg-[var(--surface)]/85 px-3 py-2.5 shadow-[0_12px_32px_-12px_rgba(82,53,45,0.45)] backdrop-blur-md sm:gap-4 sm:px-5">
         <a
           href="#"
           style={{ fontFamily: "'Pinyon Script', cursive" }}
-          className="text-3xl leading-none text-[var(--ink)] transition-opacity hover:opacity-75"
+          className="shrink-0 text-2xl leading-none text-[var(--ink)] transition-opacity hover:opacity-75 sm:text-3xl"
         >
           Josefa.
         </a>
@@ -66,7 +66,7 @@ export default function Navbar() {
 
           <a
             href="#contacto"
-            className="rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-transform hover:opacity-90 active:scale-95 sm:text-sm"
+            className="shrink-0 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--surface)] px-3 py-2.5 text-[11px] font-medium text-[var(--ink)] transition-transform hover:opacity-90 active:scale-95 sm:px-4 sm:py-2 sm:text-sm"
           >
             Contactar
           </a>
@@ -101,7 +101,7 @@ export default function Navbar() {
                   <a
                     href={link.href}
                     onClick={() => setMenuOpen(false)}
-                    className="block rounded-2xl px-4 py-2.5 text-sm font-medium text-[var(--ink)]/80 transition-colors hover:bg-[var(--accent)]/40 hover:text-[var(--ink)]"
+                    className="block rounded-2xl px-4 py-3 text-sm font-medium text-[var(--ink)]/80 transition-colors hover:bg-[var(--accent)]/40 hover:text-[var(--ink)]"
                   >
                     {link.label}
                   </a>

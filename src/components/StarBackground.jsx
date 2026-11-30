@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 const stars = [
   { id: 1, top: "6%", left: "8%", size: 22, color: "#8A9A5B", duration: 3.2, delay: 0.1, type: "sparkle" },
@@ -37,13 +38,37 @@ const shootingStars = [
 ];
 
 export default function StarBackground() {
+  const reduceMotion = useReducedMotion();
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches,
+  );
+  const [travel, setTravel] = useState(() =>
+    typeof window !== "undefined" ? Math.min(260, window.innerWidth * 0.55) : 260,
+  );
+
+  useEffect(() => {
+    const mobileMedia = window.matchMedia("(max-width: 639px)");
+    const handleMobile = (event) => setIsMobile(event.matches);
+    const handleResize = () => setTravel(Math.min(260, window.innerWidth * 0.55));
+
+    mobileMedia.addEventListener("change", handleMobile);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      mobileMedia.removeEventListener("change", handleMobile);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  const visibleStars = isMobile ? stars.filter((star) => star.id % 2 === 0) : stars;
+
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[1] overflow-hidden"
     >
       {/* Estrellas y destellos flotantes */}
-      {stars.map((star) => (
+      {visibleStars.map((star) => (
         <motion.span
           key={star.id}
           style={{
@@ -52,18 +77,26 @@ export default function StarBackground() {
             color: star.color,
             filter: `drop-shadow(0 0 8px ${star.color}88)`,
           }}
-          animate={{
-            opacity: [0.35, 1, 0.35],
-            scale: [0.7, 1.35, 0.7],
-            y: [0, -18, 0],
-            rotate: star.type === "sparkle" ? [0, 45, 0] : 0,
-          }}
-          transition={{
-            duration: star.duration,
-            delay: star.delay,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          animate={
+            reduceMotion
+              ? undefined
+              : {
+                  opacity: [0.35, 1, 0.35],
+                  scale: [0.7, 1.35, 0.7],
+                  y: [0, -18, 0],
+                  rotate: star.type === "sparkle" ? [0, 45, 0] : 0,
+                }
+          }
+          transition={
+            reduceMotion
+              ? undefined
+              : {
+                  duration: star.duration,
+                  delay: star.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }
+          }
           className="absolute"
         >
           {star.type === "sparkle" ? (
@@ -85,13 +118,13 @@ export default function StarBackground() {
       ))}
 
       {/* Estrellas fugaces suaves */}
-      {shootingStars.map((comet) => (
+      {!reduceMotion && shootingStars.map((comet) => (
         <motion.div
           key={comet.id}
           style={{ top: comet.top, left: comet.left }}
           initial={{ x: 0, y: 0, opacity: 0, scaleX: 0.4 }}
           animate={{
-            x: [0, 260],
+            x: [0, travel],
             y: [0, 120],
             opacity: [0, 0.9, 0],
             scaleX: [0.4, 1.2, 0.2],
@@ -103,7 +136,7 @@ export default function StarBackground() {
             repeatDelay: comet.repeatDelay,
             ease: "easeOut",
           }}
-          className="absolute h-[2px] w-28 rotate-[25deg] rounded-full"
+          className="absolute h-[2px] w-16 rotate-[25deg] rounded-full sm:w-28"
         >
           <div
             style={{

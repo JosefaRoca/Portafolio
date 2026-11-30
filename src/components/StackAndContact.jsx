@@ -70,6 +70,7 @@ const cardTones = {
 
 export default function StackAndContact() {
   const [copyState, setCopyState] = useState("idle");
+  const [activeChip, setActiveChip] = useState(null);
   const resetTimer = useRef(null);
   const email = "josefarocaliberon@gmail.com";
 
@@ -108,11 +109,11 @@ export default function StackAndContact() {
   return (
     <>
       {/* TECNOLOGÍA */}
-      <section id="stack" className="mx-auto max-w-6xl rounded-[40px] bg-gradient-to-br from-[var(--accent)]/30 to-[var(--accent)]/25 px-6 py-16">
+      <section id="stack" className="mx-auto max-w-6xl rounded-[28px] bg-gradient-to-br from-[var(--accent)]/30 to-[var(--accent)]/25 px-4 py-12 sm:rounded-[40px] sm:px-6 sm:py-16">
         <div className="mb-10">
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--ink)]">
           </span>
-          <h2 className="text-3xl font-black tracking-tight text-[var(--ink)] mt-1">
+          <h2 className="mt-1 text-2xl font-black tracking-tight text-[var(--ink)] sm:text-3xl">
             Tecnologías
           </h2>
         </div>
@@ -128,24 +129,26 @@ export default function StackAndContact() {
               </h3>
               <div className="flex flex-wrap gap-3">
                 {group.items.map(({ name, Icon, color }) => (
-                  <motion.div
+                  <motion.button
                     key={name}
-                    tabIndex={0}
-                    role="img"
+                    type="button"
+                    onClick={() => setActiveChip((prev) => (prev === name ? null : name))}
                     aria-label={name}
+                    aria-pressed={activeChip === name}
                     whileHover={{ y: -6, scale: 1.12, rotate: -6 }}
                     whileFocus={{ y: -6, scale: 1.12, rotate: -6 }}
+                    whileTap={{ scale: 0.95 }}
                     transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                    className={`group relative flex h-14 w-14 cursor-default items-center justify-center rounded-2xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/40 ${chipTones[group.tone]}`}
+                    className={`group relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-2xl border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/40 ${chipTones[group.tone]}`}
                   >
                     <Icon color={color} className="h-7 w-7" aria-hidden="true" />
                     <span
                       role="tooltip"
-                      className="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--ink)] px-2.5 py-1 text-[11px] font-medium text-[var(--surface)] opacity-0 shadow-[0_10px_25px_-8px_rgba(82,53,45,0.4)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                      className={`pointer-events-none absolute -top-9 left-1/2 z-10 w-max max-w-[10rem] -translate-x-1/2 whitespace-normal rounded-full bg-[var(--ink)] px-2.5 py-1 text-center text-[11px] font-medium text-[var(--surface)] shadow-[0_10px_25px_-8px_rgba(82,53,45,0.4)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 ${activeChip === name ? "opacity-100" : "opacity-0"}`}
                     >
                       {name}
                     </span>
-                  </motion.div>
+                  </motion.button>
                 ))}
               </div>
             </div>
@@ -154,16 +157,16 @@ export default function StackAndContact() {
       </section>
 
       {/* CONTACTO */}
-      <footer id="contacto" className="max-w-6xl mx-auto px-6 pt-12 pb-20">
+      <footer id="contacto" className="mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-[32px] border border-[var(--accent)]/35 bg-gradient-to-br from-[var(--accent)]/25 via-[var(--surface)] to-[var(--accent)]/25 p-8 text-center shadow-[0_2px_10px_rgba(82,53,45,0.12)] sm:p-12"
+          className="rounded-[24px] border border-[var(--accent)]/35 bg-gradient-to-br from-[var(--accent)]/25 via-[var(--surface)] to-[var(--accent)]/25 p-5 text-center shadow-[0_2px_10px_rgba(82,53,45,0.12)] sm:rounded-[32px] sm:p-12"
         >
           <span className="text-xs font-mono uppercase tracking-widest text-[var(--ink)]">
           </span>
-          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-[var(--ink)] mt-2">
+          <h2 className="mt-2 text-2xl font-black tracking-tight text-[var(--ink)] sm:text-5xl">
             Construyamos algo juntos.
           </h2>
           <p className="text-sm sm:text-base text-[var(--ink)]/60 max-w-md mx-auto mt-3">
@@ -176,7 +179,7 @@ export default function StackAndContact() {
               type="button"
               onClick={handleCopyEmail}
               aria-live="polite"
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--accent)]/45 bg-[var(--accent)]/50 px-5 py-3 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent)]"
+              className="inline-flex w-full max-w-full cursor-pointer items-center justify-center gap-2 truncate rounded-full border border-[var(--accent)]/45 bg-[var(--accent)]/50 px-4 py-3 text-[13px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--accent)] active:scale-[0.98] sm:w-auto sm:px-5 sm:text-sm"
             >
               {copyState === "copied" ? (
                 <>
@@ -190,30 +193,31 @@ export default function StackAndContact() {
                 </>
               ) : (
                 <>
-                  <Copy className="w-4 h-4" />
-                  {email}
+                  <Copy className="h-4 w-4 shrink-0" />
+                  <span className="hidden truncate sm:inline">{email}</span>
+                  <span className="truncate sm:hidden">Copiar correo</span>
                 </>
               )}
             </button>
           </div>
 
-          <div className="mt-8 flex items-center justify-center gap-4 border-t border-[var(--accent)]/30 pt-8 text-sm text-[var(--ink)]/55">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-[var(--accent)]/30 pt-6 text-xs text-[var(--ink)]/55 sm:gap-4 sm:pt-8 sm:text-sm">
             <a
               href="https://github.com/JosefaRoca/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 py-2 transition-colors hover:text-[var(--accent)] active:text-[var(--ink)]"
             >
-              <GithubIcon className="w-4 h-4" /> GitHub
+              <GithubIcon className="h-4 w-4" /> GitHub
             </a>
             <span>•</span>
             <a
               href="https://www.linkedin.com/in/josefa-paz-roca-liberon-396a2733a/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+              className="inline-flex min-h-11 items-center gap-1.5 px-2 py-2 transition-colors hover:text-[var(--accent)] active:text-[var(--ink)]"
             >
-              <LinkedinIcon className="w-4 h-4" /> LinkedIn
+              <LinkedinIcon className="h-4 w-4" /> LinkedIn
             </a>
           </div>
         </motion.div>
